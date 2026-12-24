@@ -67,4 +67,4 @@ Mở [notebook Colab](https://colab.research.google.com/github/nguyentrunghieutc
 
 ## Giấy phép
 
-[MIT](LICENSE) cho cả code và model. Model phát triển từ [Multilingual-MiniLM-L12-H384](https://huggingface.co/microsoft/Multilingual-MiniLM-L12-H384) của Microsoft, cũng theo giấy phép MIT.
+[MIT](LICENSE) cho cả code và model. Model phát triển từ [Multilingual-MiniLM-L12-H384](https://huggingface.co/microsoft/Multilingual-MiniLM-L12-H384) của Microsoft, cũng theo giấy phép MIT. Xem [NOTICE](NOTICE).

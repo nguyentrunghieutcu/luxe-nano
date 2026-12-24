@@ -10,7 +10,8 @@
   },
   "files": [
     "web/luxe-nano.js",
-    "model"
+    "model",
+    "NOTICE"
   ],
   "scripts": {
     "test": "node web/test.mjs model"

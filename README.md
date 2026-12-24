@@ -173,4 +173,4 @@ Found a command it gets wrong? Open an issue with the sentence and what you expe
 
 ## License
 
-[MIT](LICENSE), for the code and the model weights. The weights are derived from Multilingual-MiniLM-L12-H384, © Microsoft Corporation, also MIT.
+[MIT](LICENSE), for the code and the model weights. The weights are derived from Multilingual-MiniLM-L12-H384, © Microsoft Corporation, also MIT. See [NOTICE](NOTICE).
