@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #fafafa;
   --ink: #1d1a39;
   --muted: #55527a;
@@ -26,34 +26,6 @@
   --Q-ink: #b3261e;
   --P-ink: #4f5b73;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14122b;
-    --ink: #efedff;
-    --muted: #b9b6d6;
-    --field: #201d40;
-    --line: #3a3766;
-    --T: #4a3796;
-    --W: #665300;
-    --K: #0e5f57;
-    --B: #7e2456;
-    --S: #33601a;
-    --D: #1e4c85;
-    --C: #7a430c;
-    --Q: #8a2a22;
-    --P: #47506b;
-    --T-ink: #b7a6ff;
-    --W-ink: #f2cf3a;
-    --K-ink: #4fd6c4;
-    --B-ink: #ff8fbb;
-    --S-ink: #93d466;
-    --D-ink: #7cbaff;
-    --C-ink: #ffac5c;
-    --Q-ink: #ff8a80;
-    --P-ink: #b4bfd6;
-  }
-}
-
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
