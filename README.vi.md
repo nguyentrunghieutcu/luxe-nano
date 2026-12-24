@@ -2,7 +2,7 @@
 
 **Model 17 MB, biến câu lệnh ngắn tiếng Việt và tiếng Anh thành hành động có cấu trúc, chạy ngay trong trình duyệt.**
 
-[English](README.md)
+**[Dùng thử ngay trong trình duyệt](https://nguyentrunghieutcu.github.io/luxe-nano/)** hoặc đọc bản [English](README.md).
 
 ```text
 "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng"

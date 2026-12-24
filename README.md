@@ -5,7 +5,7 @@
 
 **A 17 MB model that turns short Vietnamese and English commands into structured actions, inside the browser.**
 
-[Tiếng Việt](README.vi.md)
+**[Try it in your browser](https://nguyentrunghieutcu.github.io/luxe-nano/)** or read this in [Tiếng Việt](README.vi.md).
 
 ```text
 "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng"
@@ -168,6 +168,7 @@ To add an intent or a new way of saying things, edit the templates in `data/gene
 | `eval/` | Test sets, with labels written inline such as `[T:gọi khách]` |
 | `data/` | Sentence generator and word list |
 | `train/` | Training, export and the Colab notebook |
+| `demo/` | The page for trying the model in a browser |
 
 Found a command it gets wrong? Open an issue with the sentence and what you expected. Leave out anything private.
 

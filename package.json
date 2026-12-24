@@ -33,5 +33,6 @@
     "onnxruntime-web",
     "chrome-extension",
     "on-device"
-  ]
+  ],
+  "homepage": "https://nguyentrunghieutcu.github.io/luxe-nano/"
 }

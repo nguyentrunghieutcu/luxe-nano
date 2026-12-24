@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxe Nano: gõ một câu lệnh, xem model hiểu gì</title>
+<meta name="description" content="Model 17 MB hiểu câu lệnh tiếng Việt và tiếng Anh, chạy ngay trong trình duyệt. A 17 MB command model running in your browser.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14122b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luxe Nano: gõ một câu lệnh, xem model hiểu gì">
+<meta property="og:description" content="Model 17 MB chạy ngay trong trình duyệt của bạn. Câu bạn gõ không được gửi đi đâu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 5 29 27H3Z' fill='%237C5CFF' stroke='%237C5CFF' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header>
+  <p class="brand">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <path d="M16 5 29 27H3Z" fill="#7C5CFF" stroke="#7C5CFF" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="12.5" cy="21" r="2" fill="#fff"/><circle cx="19.5" cy="21" r="2" fill="#fff"/>
+    </svg>
+    Luxe Nano
+  </p>
+  <nav>
+    <span class="langs">
+      <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </span>
+    <a href="https://github.com/nguyentrunghieutcu/luxe-nano">GitHub</a>
+  </nav>
+</header>
+<main>
+  <h1 data-t="heading"></h1>
+  <p data-t="lead"></p>
+  <noscript><p>Trang này cần JavaScript. This page needs JavaScript.</p></noscript>
+
+  <div class="field" id="field">
+    <div class="mirror" id="mirror" aria-hidden="true"></div>
+    <textarea id="input" rows="1" maxlength="300" autocomplete="off" spellcheck="false" enterkeyhint="done"></textarea>
+  </div>
+  <div class="status">
+    <p id="status" role="status"></p>
+    <button type="button" id="retry" data-t="retry" hidden></button>
+  </div>
+
+  <section id="result" hidden>
+    <h2 id="intent"></h2>
+    <p id="note"></p>
+    <dl id="found"></dl>
+    <ul id="flags"></ul>
+    <p class="muted" id="time"></p>
+  </section>
+  <p class="sr-only" id="announce" aria-live="polite"></p>
+
+  <section>
+    <h2 data-t="examples"></h2>
+    <ul class="examples" id="examples"></ul>
+  </section>
+
+  <details id="raw" hidden>
+    <summary data-t="raw"></summary>
+    <pre id="json"></pre>
+    <button type="button" id="copy-json" data-t="copy"></button>
+  </details>
+
+  <section>
+    <h2 data-t="wrongTitle"></h2>
+    <p data-t="wrongText"></p>
+    <p><a id="report" target="_blank" rel="noopener" data-t="report"></a> <br><span class="muted" data-t="reportNote"></span></p>
+  </section>
+</main>
+<footer>
+  <div class="install">
+    <code id="command">npm install github:nguyentrunghieutcu/luxe-nano onnxruntime-web</code>
+    <button type="button" id="copy-command" data-t="copy"></button>
+  </div>
+  <p>
+    <a href="https://github.com/nguyentrunghieutcu/luxe-nano#readme">README</a>
+    <a href="https://colab.research.google.com/github/nguyentrunghieutcu/luxe-nano/blob/main/train/luxe_nano_colab.ipynb">Colab</a>
+    <a href="https://github.com/nguyentrunghieutcu/luxe-nano/blob/main/LICENSE">MIT</a>
+  </p>
+</footer>
+</body>
+</html>
