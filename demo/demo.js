@@ -150,13 +150,19 @@ const drawMarks = (fresh = new Set()) => {
   placeTags();
 };
 
-// Keeps a label near the right edge inside the field.
+// Moves a label sideways when it would cover the one before it or leave the field.
 const placeTags = () => {
   const edge = mirror.getBoundingClientRect().right - 4;
-  for (const tag of mirror.querySelectorAll(".tag")) {
-    tag.style.translate = "";
-    const over = tag.getBoundingClientRect().right - edge;
-    if (over > 0) tag.style.translate = `${-over}px`;
+  const tags = [...mirror.querySelectorAll(".tag")];
+  for (const tag of tags) tag.style.translate = "";
+  let before = null;
+  for (const tag of tags) {
+    const box = tag.getBoundingClientRect();
+    const sameLine = before && Math.abs(before.top - box.top) < 4;
+    let shift = sameLine ? Math.max(0, before.right + 2 - box.left) : 0;
+    if (box.right + shift > edge) shift = edge - box.right;
+    if (shift) tag.style.translate = `${shift}px`;
+    before = { top: box.top, right: box.right + shift };
   }
 };
 
