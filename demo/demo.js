@@ -6,6 +6,10 @@ const TEXT = {
     heading: "Gõ một câu lệnh, xem model hiểu gì",
     field: "Câu lệnh",
     hint: "Gõ một câu lệnh, model tô màu những chữ nó hiểu.",
+    film: "Model này đang chạy thật trong new tab của Luxe.",
+    store: "Cài Luxe từ Chrome Web Store",
+    play: "Phát video",
+    pause: "Dừng video",
     keyBefore: "Bấm",
     tabAfter: "để thử câu này,",
     keyAfter: "để xem câu mẫu.",
@@ -35,6 +39,10 @@ const TEXT = {
     heading: "Type a command and see what the model understands",
     field: "Command",
     hint: "Type a command and the model marks the words it understands.",
+    film: "The same model at work in the Luxe new tab.",
+    store: "Get Luxe from the Chrome Web Store",
+    play: "Play video",
+    pause: "Pause video",
     keyBefore: "Press",
     tabAfter: "to try this one,",
     keyAfter: "to see examples.",
@@ -245,6 +253,7 @@ const startWorker = () => {
       ready = false;
     }
     if (data.type === "ready") {
+      startFilm(); // only now, so it does not slow the model down
       ready = true;
       known = data.intents;
       buildMenu();
@@ -274,6 +283,24 @@ const changed = (delay) => {
   drawStatus();
 };
 
+const film = $("film");
+const drawFilm = () => {
+  $("play").classList.toggle("paused", film.paused);
+  $("play").setAttribute("aria-label", film.paused ? t.play : t.pause);
+};
+const startFilm = () => {
+  if (film.src) return;
+  film.src = "luxe.mp4";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {}); // refused: the button stays
+};
+film.addEventListener("play", drawFilm);
+film.addEventListener("pause", drawFilm);
+$("play").addEventListener("click", () => {
+  if (!film.src) film.src = "luxe.mp4";
+  if (film.paused) film.play();
+  else film.pause();
+});
+
 const setLang = (next) => {
   lang = next;
   t = TEXT[lang];
@@ -288,6 +315,7 @@ const setLang = (next) => {
   drawMarks();
   drawResult();
   drawStatus();
+  drawFilm();
 };
 
 for (const button of document.querySelectorAll("[data-lang]")) {
