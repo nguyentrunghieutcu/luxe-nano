@@ -1,3 +1,5 @@
+<img src="demo/logo.svg" width="96" alt="">
+
 # Luxe Nano
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

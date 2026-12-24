@@ -1,3 +1,5 @@
+<img src="demo/logo.svg" width="96" alt="">
+
 # Luxe Nano
 
 **Model 18 MB, biến câu lệnh ngắn tiếng Việt và tiếng Anh thành hành động có cấu trúc, chạy ngay trong trình duyệt.**
