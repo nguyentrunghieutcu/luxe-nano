@@ -5,6 +5,7 @@ const TEXT = {
     field: "Câu lệnh",
     hint: "Gõ một câu lệnh, model tô màu những chữ nó hiểu.",
     keyBefore: "Bấm",
+    tabAfter: "để thử câu này,",
     keyAfter: "để xem câu mẫu.",
     examplesMenu: "Câu mẫu",
     footer: "Luxe Nano, 17 MB, chạy trên máy bạn",
@@ -42,6 +43,7 @@ const TEXT = {
     field: "Command",
     hint: "Type a command and the model marks the words it understands.",
     keyBefore: "Press",
+    tabAfter: "to try this one,",
     keyAfter: "to see examples.",
     examplesMenu: "Examples",
     footer: "Luxe Nano, 17 MB, runs on your device",
@@ -358,9 +360,22 @@ input.addEventListener("input", (event) => {
   if (/[\r\n]/.test(input.value)) input.value = input.value.replace(/[\r\n]+/g, " ");
   changed(60);
 });
+/** Types the example that is showing as the placeholder. */
+function fillShown() {
+  input.value = EXAMPLES[example][1];
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+  changed(0);
+}
 input.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.isComposing) event.preventDefault();
+  // Only while the field is empty; with text in it, Tab moves on as usual.
+  if (event.key === "Tab" && !input.value && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    fillShown();
+  }
 });
+$("tab").addEventListener("click", fillShown);
 
 const showExample = (index) => {
   example = index % EXAMPLES.length;

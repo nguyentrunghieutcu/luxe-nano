@@ -46,9 +46,15 @@
   <div class="under">
     <p id="hint" data-t="hint"></p>
     <p id="keyline">
-      <span data-t="keyBefore"></span>
-      <button type="button" id="key" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><kbd>/</kbd></button>
-      <span data-t="keyAfter"></span>
+      <span>
+        <span data-t="keyBefore"></span>
+        <button type="button" id="tab"><kbd>Tab</kbd></button>
+        <span data-t="tabAfter"></span>
+      </span>
+      <span>
+        <button type="button" id="key" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><kbd>/</kbd></button>
+        <span data-t="keyAfter"></span>
+      </span>
     </p>
     <p id="status" role="status"></p>
     <button type="button" id="retry" data-t="retry" hidden></button>
