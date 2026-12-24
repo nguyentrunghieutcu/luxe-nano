@@ -35,10 +35,10 @@ for line in open(path):
     r = json.loads(line)
     ids, first = tok.encode(r["words"])
     y = [-100] * len(ids)
-    for i, t in zip(first, r["tags"]): y[i] = tag_id[t]
-    data.append((ids, y, [HEADS[k].index(r[k]) for k in HEADS]))
+    for i, t in zip(first, r["tags"] or ()): y[i] = tag_id[t]
+    data.append((ids, y, [-100 if k in r.get("unknown", ()) else HEADS[k].index(r[k]) for k in HEADS]))
 print("rows", len(data))
-rows, blind = read_eval(), read_eval("eval/blind.tsv")
+rows, blind, people = read_eval(), read_eval("eval/blind.tsv"), read_eval("eval/people.tsv")
 
 head = [p for n, p in model.named_parameters() if n.startswith(("tag", "heads"))]
 body = [p for n, p in model.named_parameters() if not n.startswith(("tag", "heads"))]
@@ -64,7 +64,7 @@ for step in range(1, steps + 1):
         with torch.no_grad(), torch.autocast(device, dtype=torch.float16, enabled=device == "cuda"): t_tags, *t_heads = teacher(ids)
     with torch.autocast(device, dtype=torch.float16 if device == "cuda" else torch.bfloat16, enabled=device == "cuda"):
         tags, *heads = model(ids)
-    loss = F.cross_entropy(tags.float().transpose(1, 2), y, label_smoothing=0.05) + sum(F.cross_entropy(p.float(), h[:, i], label_smoothing=0.05) for i, p in enumerate(heads)) * 0.5
+    loss = F.cross_entropy(tags.float().transpose(1, 2), y, label_smoothing=0.02, ignore_index=-100) + sum(F.cross_entropy(p.float(), h[:, i], label_smoothing=0.02) for i, p in enumerate(heads) if (h[:, i] >= 0).any()) * 0.5
     if teacher:
         real = (ids != 0).float()
         kd = lambda a, b: F.kl_div(F.log_softmax(a.float() / 2, -1), F.softmax(b.float() / 2, -1), reduction="none").sum(-1) * 4
@@ -73,8 +73,10 @@ for step in range(1, steps + 1):
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
     opt.step(); sched.step()
     if step % max(200, steps // 12) == 0 or step == steps:
-        print(step, f"loss {loss.item():.3f}", f"{time.time()-t0:.0f}s", evaluate(model, tok, rows, device), flush=True)
+        print(step, f"loss {loss.item():.3f}", f"{time.time()-t0:.0f}s", "dev", evaluate(model, tok, rows, device)["all"], "people", evaluate(model, tok, people, device), flush=True)
 torch.save({"state": {k: v.half().cpu() for k, v in model.state_dict().items()}, "layers": layers}, out)
-print("dev  ", evaluate(model, tok, rows, device, show=60))
-print("blind", evaluate(model, tok, blind, device))
-print("notes", evaluate(model, tok, read_eval("eval/notes.tsv"), device, show=10))
+print("dev   ", evaluate(model, tok, rows, device, show=20))
+print("blind ", evaluate(model, tok, blind, device))
+print("notes ", evaluate(model, tok, read_eval("eval/notes.tsv"), device))
+print("people", evaluate(model, tok, people, device, show=200))
+print("test  ", evaluate(model, tok, read_eval("eval/test.tsv"), device))

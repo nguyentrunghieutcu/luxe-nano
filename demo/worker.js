@@ -33,7 +33,7 @@ const load = async () => {
   const [model, vocab] = await Promise.all([download("../model/luxe-nano.onnx"), get("../model/vocab.json").then((r) => r.json())]);
   const nano = await createLuxeNano({ ort, model, vocab });
   await nano.parse("mai"); // the first run is much slower and would be shown as the sentence's time
-  return nano;
+  return { nano, intents: vocab.labels.intent };
 };
 
 let nano;
@@ -64,9 +64,9 @@ onmessage = ({ data }) => {
 };
 
 load().then(
-  (loaded) => {
+  ({ nano: loaded, intents }) => {
     nano = loaded;
-    postMessage({ type: "ready" });
+    postMessage({ type: "ready", intents });
   },
   (error) => postMessage({ type: "error", message: error.message }),
 );

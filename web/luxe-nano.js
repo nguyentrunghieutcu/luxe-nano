@@ -4,9 +4,10 @@
  *
  *   const nano = await createLuxeNano({ ort, model: modelBytes, vocab: await (await fetch("vocab.json")).json() });
  *   await nano.parse("mai 9h nhắc mình gọi khách");
- *   // { intent: "create_task", confidence: 0.99, remind: true, spans: [{ label: "W", text: "mai 9h", start, end }, ...] }
+ *   // { intent: "create_task", confidence: 0.97, sure: true, remind: true, spans: [{ label: "W", text: "mai 9h", start, end }, ...] }
  *
- * Span labels: T new task, W date/time, K existing task, C note text, S checklist step, B time before, D duration.
+ * Span labels: T new task, W date/time, K existing task, C note text, S checklist step, B time before, D duration,
+ * Q what to open, search, play, show or find, P place.
  */
 const WORD = /[\p{L}\p{N}]+(?:[\u0300-\u036f][\p{L}\p{N}]*)*|[^\p{L}\p{N}\s_]|_/gu;
 const MAX_LEN = 96;
@@ -39,22 +40,32 @@ const createTokenizer = ({ pieces, scores }) => {
   };
 };
 
-const argmax = (values, from, size) => {
-  let top = 0;
-  for (let i = 1; i < size; i++) if (values[from + i] > values[from + top]) top = i;
+const argmax = (values, from, choices) => {
+  let top = choices[0];
+  for (const i of choices) if (values[from + i] > values[from + top]) top = i;
   return top;
 };
-const probability = (values, index) => {
-  const peak = Math.max(...values);
+const probability = (values, from, size, index) => {
+  let peak = -Infinity;
+  for (let i = 0; i < size; i++) peak = Math.max(peak, values[from + i]);
   let sum = 0;
-  for (const v of values) sum += Math.exp(v - peak);
-  return Math.exp(values[index] - peak) / sum;
+  for (let i = 0; i < size; i++) sum += Math.exp(values[from + i] - peak);
+  return Math.exp(values[from + index] - peak) / sum;
 };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
 
 export const createLuxeNano = async ({ ort, model, vocab, sessionOptions }) => {
   const session = await ort.InferenceSession.create(model, { executionProviders: ["wasm"], ...sessionOptions });
   const tokenize = createTokenizer(vocab);
   const { tags: tagNames, ...heads } = vocab.labels;
+  const { allowed, single, split, sure } = vocab.decode;
+
+  /** One note, one song, one existing task; and a title cut in two by a word or two is still one title. */
+  const belongs = (label, gap) => {
+    if (single.includes(label)) return true;
+    const between = gap.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return !/[^\p{L}\p{N}_\s]/u.test(gap) && between.length <= ("TS".includes(label) ? 2 : 0) && !between.some((word) => split.includes(word));
+  };
 
   const parse = async (input) => {
     const text = input.normalize("NFC");
@@ -69,29 +80,40 @@ export const createLuxeNano = async ({ ort, model, vocab, sessionOptions }) => {
     }
     const out = await session.run({ ids: new ort.Tensor("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]) });
     const result = {};
-    for (const [name, labels] of Object.entries(heads)) result[name] = labels[argmax(out[name].data, 0, labels.length)];
+    for (const [name, labels] of Object.entries(heads)) result[name] = labels[argmax(out[name].data, 0, range(labels.length))];
     const { intent } = result;
-    const confidence = probability(out.intent.data, heads.intent.indexOf(intent));
-    // A field only means something for the actions that have it.
+    // As sure as the least certain decision: the intent, or any one word.
+    let confidence = probability(out.intent.data, 0, heads.intent.length, heads.intent.indexOf(intent));
+    // Each command can only have some of the spans; anything else the tagger says is ignored.
+    const choices = range(tagNames.length).filter((i) => tagNames[i] === "O" || (allowed[intent] ?? "").includes(tagNames[i].slice(2)));
     const create = intent === "create_task";
     const spans = [];
     let previous = "O";
+    let least = 1;
     first.forEach((position, i) => {
-      const tag = tagNames[argmax(out.tags.data, position * tagNames.length, tagNames.length)];
+      const row = position * tagNames.length;
+      const index = argmax(out.tags.data, row, choices);
+      const tag = tagNames[index];
+      const label = tag.slice(2);
       const end = words[i].index + words[i][0].length;
-      if (tag !== "O" && intent !== "none") {
-        if (tag[0] === "I" && previous.slice(2) === tag.slice(2)) spans.at(-1).end = end;
-        else spans.push({ label: tag.slice(2), start: words[i].index, end });
+      least = Math.min(least, probability(out.tags.data, row, tagNames.length, index));
+      if (tag !== "O") {
+        const last = spans.at(-1);
+        if ((tag[0] === "I" && previous.slice(2) === label) || (last?.label === label && belongs(label, text.slice(last.end, words[i].index)))) last.end = end;
+        else spans.push({ label, start: words[i].index, end });
       }
       previous = tag;
     });
+    confidence *= least;
     return {
       intent,
       confidence,
+      sure: confidence >= sure,
       remind: create && result.remind === 1,
       repeat: create ? result.repeat : "none",
       priority: create || intent === "update_task" ? result.priority : "none",
       status: intent === "update_task" ? result.status : "none",
+      theme: intent === "set_theme" ? result.theme : "none",
       spans: spans.map((span) => ({ ...span, text: text.slice(span.start, span.end) })),
       truncated: first.length < words.length,
     };

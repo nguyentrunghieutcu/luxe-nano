@@ -66,14 +66,14 @@ add_mantra		save mantra [C:Breathe and begin]
 add_quote		thêm câu nói: [C:Còn thở là còn gỡ]
 add_quote		quote: [C:Be yourself; everyone else is already taken - Oscar Wilde]
 none		hôm nay ăn gì
-none		mấy giờ họp vậy
+list_tasks		mấy giờ [K:họp] vậy
 none		bạn biết nói tiếng Việt không
 none		cho mình xin công thức nấu cà ri
-none		tuần này mình làm được bao nhiêu việc rồi
+list_tasks		[W:tuần này] mình làm được bao nhiêu việc rồi
 none		viết lời chúc sinh nhật cho sếp
 none		vì sao trời xanh
 none		mình thấy hơi stress
 none		can you speak Vietnamese?
-none		which tasks are due this week?
+list_tasks		which tasks are due [W:this week]?
 none		giúp mình lên kế hoạch học IELTS trong 3 tháng
-none		oke cảm ơn
+small_talk		oke cảm ơn

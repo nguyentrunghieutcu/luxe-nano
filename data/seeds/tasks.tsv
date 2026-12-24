@@ -1,0 +1,380 @@
+create_task		Thêm việc [T:gửi báo giá cho khách Minh Long] [W:chiều mai] giúp mình
+create_task		[T:Đi đổ xăng] nha
+create_task		tui phải [T:đóng tiền điện] [W:trước thứ 6], ghi lại giùm cái
+create_task		Ghi vo danh sach: [T:mua phan bon cho chau lan]
+create_task		em ơi note cho chị cái [T:họp phụ huynh] [W:sáng thứ 7] nhé
+create_task		[W:Ngày kia] con [T:nộp bài tập toán] đó mẹ, ghi cho con với
+create_task		tao moi task [T:review pull request cua Khang] di
+create_task		[T:Gọi tho sửa máy giat], nó kêu to quá chịu hong nổi
+create_task		add task [T:update the onboarding doc] [W:by Friday]
+create_task		Please put [T:renew the domain] on my list
+create_task		bác nhờ cháu ghi hộ việc [T:ra phường làm lại sổ đỏ]
+create_task		[T:CHỐT LƯƠNG CHO ANH EM] [W:TRƯỚC NGÀY 5] NHÉ
+create_task		việc mới [T:soạn hợp đồng thuê kho]
+create_task		mai mốt rảnh thì [T:dọn lại cái ban công], cứ ghi đó đi
+create_task		e tao cv [T:làm slide thuyết trình quý] [W:t6] nha
+create_task		a ko muon quen dau, ghi [T:mua qua sinh nhat cho vk]
+create_task		Co can [T:cham bai kiem tra lop 8A] [W:trong tuan nay], luu lai cho co
+create_task		chi ơi [T:đi khám răng] [W:chiều thứ 4] nghen, ghi giùm tui
+create_task		Tạo cong việc [T:kiểm ke hàng tồn] [W:cuoi tháng]
+create_task		[W:tối nay] [T:giặt mớ đồ mưa] kẻo mai không có mà mặc
+create_task		new todo [T:fix the login bug]
+create_task		can you jot down [T:book flights to Da Nang] for me [W:this weekend]
+create_task		Má dặn [T:mua hai ký gạo nếp] bỏ vô list đi con
+create_task		ừm thêm cho anh việc gọi là [T:thay nhớt xe máy] [W:cuối tuần] nha
+create_task		thêm vào [T:trả sách thư viện]
+create_task		mình vừa nhớ ra còn phải [T:hủy gói tập gym], ghi lại kẻo trôi
+create_task		[T:Viet bao cao tuan] [W:sang thu 2]
+create_task		Nhờ bạn lập task [T:chuẩn bị hồ sơ xin visa Nhật] ạ
+create_task		quang cai [T:dat lich chup anh gia dinh] vo todo dum
+create_task		sếp moi giao [T:tổng hop phản hồi khach hàng] [W:trước 17h hôm nay]
+create_task		con cần [T:đóng học phí tiếng Anh] [W:ngày 10] á ba
+create_task		[T:tưới cây hộ cô Lan]
+create_task		tạo việc mới nội dung [T:sửa đường ống nước sau nhà]
+create_task		dc roi, gio them [T:chuyen tien tro cho chu Bay]
+create_task		I need to [T:call the insurance company] [W:next Monday]
+create_task		Đưa [T:làm thẻ căn cước cho bé Na] vào việc cần làm giúp em
+create_task		hổng chừng quên mất, ghi [T:lấy đồ ở tiệm ủi] [W:chiều nay] nè
+create_task		ng ta hẹn [T:giao mẫu vải] [W:thứ 5 tuần sau] đó, lưu vô
+create_task		Todo: [T:backup ảnh trong điện thoại]
+create_task		[T:Tap thuyet trinh] [W:truoc buoi bao ve thu 3], them giup
+create_task		mở task [T:nghiên cứu đối thủ] cho team marketing
+create_task		thêm giúp mình mục [T:xin nghỉ phép] để [W:mai] làm
+create_task		[T:Order printer ink]
+create_task		răng mà tui cứ quên, ghi [T:mua thuốc nhỏ mắt] cho tui với
+create_task		[W:Sáng sớm mai] phải [T:ra bến xe đón ngoại], đừng để sót nha
+create_task		pls create a task to [T:draft the Q1 roadmap]
+create_task		a note cho e viec [T:thu tien hui] [W:ngay 15]
+create_task		Liệt kê thêm việc [T:rửa máy lạnh] trước khi trời nóng
+create_task		[T:nop to khai thue] [W:truoc ngay 20] nhe
+create_task		Công việc của anh: [T:ký phụ lục hợp đồng] [W:14h thứ 5]
+create_task	m	Thêm [T:uống thuốc huyết áp] [W:8h tối] rồi nhắc bác nghe
+create_task	m	[W:3h chieu] [T:đón bé Bin ở trường], nho réo mẹ
+create_task	m	tao task [T:hop voi ben in] [W:9h sang mai] va bao minh [B:truoc 15 phut]
+create_task	m	nhắc tui [T:cho cá ăn] [W:6h chiều] hen
+create_task	m	remind me to [T:send the invoice] [W:at 4pm]
+create_task	m	[T:Nộp đơn thi bằng lái] [W:thứ 6 này], nhắc em [B:trước 1 ngày] nha
+create_task	m	nho goi tui day [T:uong sua] [W:10h] nghen
+create_task	m	Set a task: [T:join the client demo] [W:tomorrow 2pm], ping me [B:30 minutes before]
+create_task	m	đừng cho anh quên [T:chúc mừng sinh nhật sếp Hòa] [W:ngày 3/1]
+create_task	p=high	việc gấp nè [T:xử lý khiếu nại đơn hàng 512]
+create_task	p=high	Thêm [T:nộp hồ sơ thầu] [W:trước 11h mai], cái này cực kỳ quan trọng
+create_task	p=high	urgent: [T:patch the payment server]
+create_task	p=high	[T:GỌI LẠI CHO BỆNH VIỆN] ƯU TIÊN CAO NHẤT
+create_task	p=low	khi nao rảnh thì [T:sap xếp lại tu sách], không gap đâu
+create_task	p=low	low priority: [T:clean up old screenshots]
+create_task	p=low	them [T:doi hinh nen may tinh] muc uu tien thap thoi
+create_task	p=medium	Ghi [T:viết mô tả sản phẩm mới], để ưu tiên trung bình nha em
+create_task	r=daily	[T:tap the duc] moi sang, them vao cho anh
+create_task	r=daily	add [T:water the plants] as a daily task
+create_task	r=weekly	[T:Tổng vệ sinh nhà] hàng tuần [W:vào chủ nhật]
+create_task	r=weekly	moi tuan phai [T:gui timesheet] [W:chieu t6], ghi vo giup mk
+create_task	r=monthly	hàng tháng đều phải [T:đóng tiền mạng], tạo việc lặp lại giùm chị
+create_task	r=monthly	[T:Pay the office rent] every month [W:on the 1st]
+create_task	m r=daily	ngày nào cũng nhắc con [T:học 10 từ vựng] [W:lúc 20h] nhé
+create_task	m r=weekly	Thứ hai hằng tuần nhắc cả nhà [T:đem rác tái chế ra đầu hẻm] [W:7h sáng thứ 2]
+create_task	p=high r=monthly	mỗi tháng nhớ [T:đối soát công nợ], việc này quan trọng lắm
+create_task	m p=high	[W:5h sang mai] [T:ra san bay], nhắc [B:truoc 2 tiếng] do, trễ là tieu
+create_task	m	hen 7h toi nhac minh [T:goi video cho ba ma] nha, t hua roi
+create_task	m	Lịch mới [W:13h30 thứ 4] [T:phỏng vấn ứng viên thiết kế], réo chị sớm [B:10 phút]
+create_task	p=high	anh cần [T:duyệt ngân sách Tết] gấp, đẩy lên đầu danh sách
+create_task	m	me nho con nhac me [T:tat bep noi xuong] [W:sau 45 phut]
+create_task	p=low	whenever you get a sec add [T:sort my bookmarks], no rush
+create_task	r=daily	uống đủ nước là việc hằng ngày, thêm [T:uống 2 lít nước] nghe
+create_task	r=weekly	[T:goi dien hoi tham noi] tuan nao cung lam nhe
+create_task	m	[W:11h trưa] có hẹn [T:ký công chứng], nhớ hú tui [B:trước nửa tiếng]
+create_task	p=high	đánh dấu quan trọng cho việc mới: [T:gia hạn giấy phép kinh doanh] [W:trong tháng này]
+create_task	m r=monthly	cứ đến [W:ngày 25] mỗi tháng thì nhắc em [T:xuất hóa đơn cho đại lý]
+create_task	m	Friendly ask: add [T:pick up the cake] [W:Saturday noon] and remind me
+create_task	p=medium	medium priority task please, [T:refactor the settings page]
+create_task	r=daily	[T:viết nhat ký] mỗi toi giúp mình duy trì nha
+create_task	p=low	cái [T:in ảnh cưới] để mức thấp thôi chị nhé
+create_task	m	sang mai nho bao chu [T:dua xe di dang kiem] [W:8h]
+create_task	p=high	thêm liền tay [T:khóa thẻ ngân hàng bị mất]!!!
+create_task	r=weekly	Every week I should [T:review my spending], put it in
+create_task		Hai việc nha: [T:mua vé tàu về quê] với [T:đặt phòng cho ông bà]
+create_task		[T:quet nha] roi [T:lau ban tho] [W:truoc giao thua]
+create_task		add three things: [T:email Sarah], [T:print the contract] and [T:book a meeting room]
+create_task		ghi cho em [T:làm báo cáo] [W:thứ 4], [T:gửi kế toán] [W:thứ 5]
+create_task		[W:mai] tui [T:đi chợ], [T:hầm xương] xong [T:qua thăm dì Út]
+create_task		them viec [T:sua quat] va [T:thay bong den phong khach]
+create_task		chiều nay cần [T:in tài liệu] và [T:đóng tập], thêm cả hai
+create_task		Một la [T:gọi nhà cung cấp], hai la [T:kiểm tra kho], ba là [T:bao lại anh Tuan]
+create_task		[T:Mua sữa], [T:mua tã], [T:ghé nhà thuốc]
+create_task		note down [T:pack for the trip] plus [T:charge the camera] [W:tonight]
+create_task		a nhờ e ghi 2 cái: [T:rút hồ sơ ở trường] [W:sáng mai] và [T:nộp qua phường] [W:đầu giờ chiều]
+create_task		thêm giúp [T:cắt tóc] nhân tiện thêm luôn [T:lấy kính mới]
+create_task		[W:t7] rửa xe nè, à mà thật ra ghi là [T:rửa xe] với [T:bơm lốp] nha
+create_task		con phai [T:on chuong 3] xong con [T:lam de thi thu] nua thay oi
+create_task	m	Nhắc chị [T:ngâm đậu] [W:9h tối] với [T:nấu xôi] [W:5h sáng mai]
+create_task		I've got to [T:return the router] and [T:cancel the old plan] [W:before the 30th]
+create_task		viec hom nay gom [T:tra loi email], [T:chot don] va [T:dang bai fanpage]
+create_task		Lên danh sách giúp bác: [T:mua hoa cúng], [T:làm mâm ngũ quả]
+create_task	p=high	cả hai đều gấp: [T:nop thuế môn bai] và [T:chuyển luong thử việc]
+create_task		[T:soạn giáo án] [W:tối thứ 2], tiện thể [T:photo phiếu bài tập] [W:sáng thứ 3]
+create_task		bữa ni mạ dặn [T:phơi chăn] với [T:dọn tủ lạnh], ghi giùm mạ
+create_task		ok so [T:design the banner] first and then [T:share it with Linh]
+create_task		[T:ĐẶT BÀN TẤT NIÊN] VÀ [T:MỜI KHÁCH] NHA
+create_task		ghi thêm [T:tìm gia sư cho con], còn nữa [T:hỏi lớp bơi]
+create_task	r=daily	mỗi ngày [T:dắt chó đi dạo] và [T:thay nước cho mèo]
+create_task		mai anh ra ben, nho ghi [T:lay giay to nha] voi [T:dua chia khoa cho chu Tu]
+create_task		Bạn thêm việc [T:đăng ký hiến máu] được không
+create_task		[T:thanh ly ban ghe cu] di, chat nha qua roi
+create_task		chèn them vào kế hoach [W:tuần tới] viec [T:đào tạo nhan viên mới]
+create_task		lưu lại: [T:hỏi ngân hàng về khoản vay]
+create_task		Could you add [T:water filter replacement] to my tasks?
+create_task		tớ định [T:học làm bánh chưng] [W:27 Tết], cho vào sổ đi cậu
+create_task		task: [T:migrate database sang server moi] [W:cuoi quy]
+create_task		phiền em ghi nhận đầu việc [T:trình ký đề xuất mua thiết bị]
+create_task		hmm chắc phải [T:đi tiêm phòng cúm], thêm vô cho chắc ăn
+create_task		[T:may lại cái quai túi]
+set_reminder		Nhắc mình [K:họp giao ban] [W:lúc 8h]
+set_reminder		dat nhac cho viec [K:dong tien nuoc] [W:vao sang mai] nha
+set_reminder		[W:5h chieu] réo tui vu [K:đón con] nghen
+set_reminder		remind me about [K:the dentist appointment] [W:at 9am]
+set_reminder		cái [K:nộp báo cáo thuế] ấy, báo em [W:vào thứ 5]
+set_reminder		bật chuông [W:lúc 21h] cho task [K:uống thuốc] giùm ngoại
+set_reminder		nhac a [K:goi cho chi Hanh] [W:luc 2h chieu] nhe
+set_reminder		set a reminder for [K:the sprint review] [W:on Thursday morning]
+set_reminder		Việc [K:gửi hàng cho đại lý Cần Thơ] nhớ hú anh [W:vào 10h] đó
+set_reminder		em muốn được nhắc [K:tập yoga] [W:lúc 6h sáng]
+set_reminder		[K:Trả sách thư viện], hẹn giờ nhắc [W:vào chiều thứ 7] dùm
+set_reminder		gắn nhắc nhở [W:vào ngày mai] vô việc [K:chấm công]
+set_reminder		hổng nhớ nổi đâu, nhắc [K:tưới lan] [W:vào 7h] giùm cái
+set_reminder		ping me [W:at 3:30] about [K:the grocery run]
+set_reminder		task [K:ky hop dong] can bao truoc, dat [W:luc 13h45] nhe
+set_reminder		Con ơi nhắc bố cái vụ [K:thay bình ga] [W:vào tối nay]
+set_reminder		[W:8h] nhac minh [K:nop bai]
+set_reminder		chị nhờ nhắc [K:chuyển tiền cho xưởng] [W:trước 16h] kẻo ngân hàng đóng
+set_reminder		NHẮC TÔI [K:KHÓA CỬA KHO] [W:LÚC 22H]
+set_reminder		reminder cho [K:daily standup] [W:luc 9h15] di bạn
+set_reminder		Lúc nào tới [W:thứ 2 tuần sau] thì gọi mình dậy làm vụ [K:kiểm kê]
+set_reminder		a [K:cái vụ đăng kiểm] ấy, [W:sáng 28] nhắc chú nha cháu
+set_reminder		wake me up for [K:the airport pickup] [W:at 4am], seriously
+set_reminder		thêm chuông báo [K:nấu cơm] [W:hồi 11h] nhen
+set_reminder		t hay quên lắm, [W:12h trưa] nhắc t [K:ăn trưa] voi
+set_reminder		Cho toi mot thong bao [W:vao cuoi ngay] ve viec [K:tong ket ca]
+set_reminder		[K:họp tổ dân phố] nhắc bác [W:vào 19h30] nghe chưa
+set_reminder		dat lich nhac [K:bao tri thang may] [W:ngay 2/1]
+set_reminder		Could you nudge me [W:in the evening] to do [K:the expense report]?
+set_reminder		mình cần lời nhắc cho [K:phỏng vấn anh Phúc], [W:trước giờ nghỉ trưa] là được
+set_reminder		nhớ kêu chị [K:lấy bánh kem] [W:lúc 17h] nha cưng
+set_reminder		hẹn giùm cái nhắc [K:gia hạn bảo hiểm] [W:vào đầu tuần]
+set_reminder		chi tê nhắc tui [K:đi lễ chùa] [W:sáng mùng 1] với
+set_reminder		[K:submit timesheet] nhac e [W:4h chieu t6] a
+set_reminder		Việc [K:đổ rác] ấy mà, nhắc [W:6h tối] đi
+set_reminder		don't let me forget [K:the parent meeting], buzz me [W:Friday at 7]
+set_reminder		ê bao tao [W:nửa dem] vụ [K:săn ve máy bay] nha
+set_reminder		kính nhờ trợ lý nhắc [K:gửi thư mời hội nghị] [W:vào 9h30 thứ Tư]
+set_reminder		dat reo cho [K:cho be uong men] [W:luc 3h]
+set_reminder		voi lai cai [K:hop voi ben ngan hang] thi nhac [W:truoc 10h sang mai]
+set_reminder		[W:Chiều ni] nhắc o [K:qua lấy thuốc bắc] hí
+set_reminder		can I get an alert [W:at noon] for [K:sending the newsletter]
+set_reminder		nhắc nhẹ anh việc [K:đánh giá thử việc của Vy] [W:vào cuối tuần]
+set_reminder		ừ nhắc mình cái [K:phơi đồ] [W:lúc 2 giờ] nhá
+set_reminder		tới [W:tối chủ nhật] thì nhắc cả hội [K:chốt danh sách du lịch]
+update_task		Dời [K:họp nhóm thiết kế] sang [W:thứ 6]
+update_task		[K:nộp bao cáo tuần] lui lại [W:chiều mai] giúp mình
+update_task		chuyển cái vụ [K:đi khám mắt] qua [W:tuần sau] giùm, tuần ni bận quá
+update_task		move [K:the design review] to [W:next Tuesday]
+update_task		[K:Gửi báo giá] đổi hạn thành [W:ngày 30] nha em
+update_task		khach xin hoan nen [K:demo phan mem] day qua [W:thu 4] di
+update_task		doi han [K:dong hoc phi] sang [W:dau thang]
+update_task		push back [K:invoice follow-up] until [W:Monday]
+update_task		mưa to quá, [K:rửa xe] để [W:hôm khác trong tuần] nghe
+update_task		Sửa deadline của [K:làm landing page] thành [W:15/1]
+update_task		bữa nay mệt, dời [K:chạy bộ] qua [W:sáng mai] hen
+update_task		anh đổi ý rồi, [K:thăm khách ở Bình Dương] làm [W:thứ 2] luôn
+update_task		reschedule [K:my haircut] for [W:Saturday afternoon] please
+update_task		[K:BÁO CAO DOANH THU] DOI SANG [W:THỨ 3] NHÉ
+update_task		em xin phép lùi [K:hoàn thiện bản vẽ] đến [W:hết tuần] ạ
+update_task		cho [K:sơn lại cổng] ra [W:sau Tết] đi con
+update_task		[K:ôn thi IELTS] kéo lên [W:hôm nay] luôn
+update_task		set the due date of [K:tax filing] to [W:Jan 20]
+update_task		task [K:sua loi thanh toan] gia han them toi [W:thu 5]
+update_task		Dat lai ngay cho [K:gio ong noi] la [W:12 thang gieng]
+update_task		hok kịp rồi, [K:may áo dài] hẹn qua [W:mùng 5] nghen chị
+update_task		[K:bảo dưỡng điều hòa] chuyển lịch [W:cuối tuần sau]
+update_task		can we bump [K:the retro] to [W:tomorrow morning]
+update_task		việc [K:photo hồ sơ] làm sớm hơn, [W:trước trưa nay]
+update_task		[K:đi sieu thị] thôi de [W:tối nay] cung được
+update_task		mình dời [K:gọi cho bảo hiểm] sang [W:ngày kia] nhé, họ nghỉ lễ
+update_task		a oi chuyen [K:nghiem thu cong trinh] qua [W:t7] dc ko
+update_task		hạn mới của [K:viết đề cương] là [W:28/12] đó
+update_task		Delay [K:car inspection] by moving it to [W:the 5th]
+update_task		lịch [K:chụp ảnh sản phẩm] bên studio đổi qua [W:14h thứ 5] rồi, cập nhật giúp
+update_task		con trễ mất, [K:bài thuyết trình Sử] cho con lùi đến [W:thứ hai] nha cô
+update_task		[K:nhap kho] tam hoan toi [W:dau tuan toi]
+update_task		thay hạn [K:đăng video mới] bằng [W:tối thứ 7]
+update_task		chừ chưa làm được [K:cắt cỏ] mô, để [W:chiều mốt] hí
+update_task		please shift [K:budget meeting] to [W:Wednesday 10am]
+update_task	p=high	Nâng [K:sua máy chủ] len ưu tiên cao
+update_task	p=high	cái [K:hợp đồng với đối tác Hàn] giờ gấp lắm rồi, đẩy lên đầu đi
+update_task	p=high	mark [K:security audit] as high priority
+update_task	p=high	[K:nop ho so vay] quan trong do, dat muc cao
+update_task	p=high	chị thấy việc [K:kiểm tra bình chữa cháy] phải để khẩn
+update_task	p=low	[K:trang trí văn phòng] hạ xuống ưu tiên thấp thôi
+update_task	p=low	việc [K:đổi avatar] chả gấp gáp gì, cho xuống thấp
+update_task	p=low	lower the priority on [K:archive old emails]
+update_task	p=low	[K:học đàn] để thong thả, mức thấp nha
+update_task	p=medium	chinh [K:viet blog] ve muc trung binh
+update_task	p=medium	make [K:update the FAQ] medium priority
+update_task	p=medium	[K:don kho] tra ve uu tien vua vua thoi
+update_task	s=in_progress	mình đang làm [K:báo cáo tài chính] rồi nè
+update_task	s=in_progress	chuyển [K:thiet kế logo] sang đang thực hien
+update_task	s=in_progress	bắt tay vào [K:dọn nhà kho] rồi đó nghe
+update_task	s=in_progress	I've started on [K:the API docs]
+update_task	s=in_progress	e dang xu ly [K:don hang 88] nha sep
+update_task	s=in_progress	[K:Soạn thư xin lỗi khách] anh đang viết dở, cập nhật trạng thái hộ
+update_task	s=in_progress	tui mần [K:hàng rào] nửa chừng rồi á
+update_task	s=in_progress	set [K:user research] to in progress
+update_task	s=in_progress	ĐANG CHẠY [K:CHIẾN DỊCH QUẢNG CÁO], GHI NHẬN ĐI
+update_task	s=todo	[K:sơn phòng ngủ] chưa làm đâu, trả về cần làm
+update_task	s=todo	lỡ tay bấm xong, [K:gửi quà cho đại lý] thật ra chưa gửi, mở lại
+update_task	s=todo	put [K:the server upgrade] back to to-do
+update_task	s=todo	[K:giat rem] tam ngung, chuyen lai chua lam
+update_task	s=todo	me oi con chua dung toi [K:don ban hoc], de lai la viec can lam
+update_task	s=todo	reopen [K:bug report #42], it's not actually fixed
+update_task	p=high	[K:trả no thẻ] sắp qua hạn rồi, uu tiên cao gium tui
+update_task	p=high	Đánh dấu gấp cho [K:chuẩn bị phòng họp cổ đông]
+update_task	p=low	thôi [K:mua loa mới] từ từ cũng được, giảm độ ưu tiên
+update_task	p=high s=in_progress	[K:khắc phục sự cố mạng] em đang làm, nhớ để mức khẩn
+update_task	p=low s=todo	[K:làm album ảnh] trả về chưa làm và hạ ưu tiên luôn
+update_task	p=high	[K:xin giấy phép PCCC] dời sang [W:sáng thứ 4] và đặt ưu tiên cao
+update_task		ủa lộn, [K:đóng tiền rác] phải là [W:ngày 8] mới đúng
+update_task		[K:tiêm ngừa cho cún] bác sĩ hẹn lại [W:thứ 6 tuần sau]
+update_task		edit [K:client call], new date [W:December 29]
+update_task	s=in_progress	to vua mo may lam [K:bang luong] day
+update_task		gia han [K:viet luan van] den [W:cuoi thang 1] giup em voi a
+update_task	p=medium	để [K:tuyển cộng tác viên] ở mức bình thường, ưu tiên trung bình
+update_task		[K:tất niên công ty] dời xuống [W:tối 28] vì nhà hàng kín chỗ
+update_task	p=high	bump [K:release checklist] up, it's urgent now
+update_task		Xê [K:nộp mẫu thiết kế] qua [W:thứ 5] được hông
+update_task	s=todo	[K:học lái xe] mình chưa bắt đầu, bỏ trạng thái đang làm đi
+update_task		[W:mai] mới làm [K:lau kính] được, sửa lại ngày nha
+update_task	p=low	a thay [K:sap xep file] ko can voi, cho thap xuong
+update_task		postpone [K:team lunch] to [W:next week], half the team is out
+update_task	s=in_progress	[K:làm mứt dừa] bà đang làm đây cháu, đổi trạng thái giúp bà
+update_task		bên đó báo trễ nên [K:nhận hàng nhập khẩu] lùi về [W:10/1]
+update_task	p=high	độ uu tiên của [K:gui sao kê cho kiểm toán] chuyen thành cao nhe
+complete_task		Xong [K:di cho] roi nha
+complete_task		đánh dấu hoàn thành [K:gửi email cho đối tác]
+complete_task		[K:nộp bài tập] con làm xong rồi mẹ ơi
+complete_task		tick off [K:laundry]
+complete_task		tui mới [K:đóng tiền điện] xong á, gạch đi
+complete_task		e gui roi nhe, dong viec [K:bao cao thang] lai
+complete_task		mark [K:the code review] as done
+complete_task		Phù, cuối cùng cũng [K:sửa xong cái mái]
+complete_task		check xong việc [K:đón khách sân bay] giúp anh
+complete_task		[K:Tưới cây] ok rồi
+complete_task		hoàn tat [K:kiểm kê quay], cho vô muc đã làm
+complete_task		I finished [K:the slide deck] last night
+complete_task		gạch tên [K:mua vé xe Tết] giùm, giành được vé rồi mừng quá
+complete_task		done [K:goi ngan hang]
+complete_task		chị làm rồi nghen cái [K:chuyển khoản tiền cọc]
+complete_task		a xong vu [K:thay lop xe] r
+complete_task		Cô đã [K:chấm xong bài lớp 9B], đóng lại nhé
+complete_task		[K:RỬA CHÉN] XONG!!!
+complete_task		[K:đăng bài fanpage] lên sóng rồi, tính là hoàn thành
+complete_task		just wrapped up [K:client onboarding]
+complete_task		việc [K:ký công chứng] giải quyết xong xuôi
+complete_task		khỏi nhac [K:uống thuốc] nua, bác uống roi
+complete_task		[K:dọn phòng] da lam xong
+complete_task		em hoàn thành [K:bản dịch hợp đồng] rồi ạ, anh đánh dấu giúp em
+complete_task		cross [K:dentist] off my list
+complete_task		bua ni ma [K:goi banh tet] xong roi, bo di con
+complete_task		tích xanh cho [K:tập thể dục] hôm nay
+complete_task		[K:nop thue] ok, xong phim
+complete_task		the [K:bug fix] is shipped, close it
+complete_task		mình [K:trả xong đồ thuê] rồi đó bạn
+complete_task		cái [K:phỏng vấn buổi sáng] kết thúc rồi, chuyển sang done
+complete_task		Rồi nha, [K:giao hàng quận 7] đã tới tay khách
+complete_task		tao lam [K:backup dữ lieu] xong từ nay
+complete_task		báo cáo sếp: [K:sắp xếp hồ sơ lưu trữ] đã xong
+complete_task		got [K:passport renewal] sorted
+complete_task		[K:lấy đồ giặt khô] rồi, xóa dấu chấm đỏ giùm, tính là xong
+complete_task		đã xong khoản [K:đổ xăng]
+complete_task		ng ta nhan [K:ho so xin viec] roi, coi nhu hoan thanh
+complete_task		hết việc [K:soạn mâm cúng] rồi nè má
+complete_task		complete [K:weekly newsletter]
+complete_task		đóng task [K:cập nhật bảng giá] được rồi đó
+complete_task		mới [K:họp lớp] về, vui ghê, đánh dấu đi
+complete_task		[K:Set up new laptop] - all good now
+complete_task		hong con gì với [K:sua ống nước] nua, xong rồi do
+complete_task		tớ hoàn thành mục [K:đọc 20 trang sách] rùi
+complete_task		anh chốt [K:đơn đặt in lịch] xong, ghi nhận
+complete_task		xog [K:nau com] r nha
+complete_task		Việc [K:hiến máu] của mình đã thực hiện xong sáng nay
+complete_task		I already [K:booked the hotel], mark it complete
+complete_task		[K:cho mèo ăn] làm rồi, đừng lo
+complete_task		con [K:tap dan] du roi ba oi, tick cho con
+complete_task		xử lý xong [K:ticket hỗ trợ số 17]
+complete_task		vừa nộp [K:đơn nghỉ phép], coi như xong nha chị
+complete_task		KẾT THUC VIỆC [K:LẮP CAMERA] NHÉ
+complete_task		that [K:vendor payment] is finally done, phew
+complete_task		chu lam xong [K:son cong] roi chau
+complete_task		bữa giờ mới [K:khám tổng quát] được, xong rồi ghi giùm
+complete_task		[K:viết thiệp chúc Tết] em làm hết rồi á anh
+complete_task		Hoàn thành giúp tôi công việc [K:bàn giao ca]
+complete_task		ok finished [K:gym session], log it
+delete_task		Xóa việc [K:mua vé xem phim] đi
+delete_task		bỏ cái [K:học guitar] khỏi danh sách giùm mình
+delete_task		delete [K:old meeting notes task]
+delete_task		huy [K:di nhau voi phong ke toan], sep ban
+delete_task		[K:đặt tiệc] không cần nữa, gỡ đi em
+delete_task		xoa task [K:hop giao ban] [W:ngay mai] giup a
+delete_task		thôi khoi [K:sơn tường] nua nghen
+delete_task		remove [K:the car wash] from my list
+delete_task		việc [K:gọi thợ khóa] bị trùng rồi, xoá bớt
+delete_task		quên đi, [K:đăng ký chạy marathon] mình không tham gia nữa
+delete_task		Cho tôi xóa công việc [K:khảo sát mặt bằng] [W:hôm thứ 5]
+delete_task		[K:may đồng phục] bên kia làm rồi, khỏi giữ trong list
+delete_task		drop [K:newsletter draft], we're not doing it
+delete_task		gỡ giúp chị mục [K:nhập sữa lô mới]
+delete_task		XÓA [K:TẬP GYM] ĐI, NẢN QUÁ
+delete_task		hong di nua dau, dep vu [K:picnic Vung Tau] gium tui
+delete_task		bỏ [K:tuoi rau] [W:chiều nay] vì trời mua rồi
+delete_task		a lỡ tạo nhầm [K:thanh toán hóa đơn], bỏ đi
+delete_task		get rid of [K:test task 123]
+delete_task		hủy lịch [K:cắt tóc] [W:sáng chủ nhật] nha
+delete_task		[K:nộp đơn học bổng] hết hạn rồi, xóa cho đỡ rối
+delete_task		loại [K:mua máy in] ra khỏi kế hoạch
+delete_task		ko lam [K:di Da Lat] nua, xoa di
+delete_task		cancel [K:the vendor call] [W:on Friday]
+delete_task		con không thi nữa nên xóa [K:ôn thi Olympic] giúp con
+delete_task		dọn mấy thứ thừa, bắt đầu từ [K:đổi mật khẩu wifi]
+delete_task		răng còn cái [K:ra chợ Đông Ba] ri, xóa giùm o
+delete_task		Please erase [K:lunch with Tom]
+delete_task		[K:kiem tra xe dap] xoa dum, xe ban mat tieu roi
+delete_task		mình muốn gỡ bỏ việc [K:tham dự hội thảo AI] [W:ngày 27]
+delete_task		bo viec [K:thu tien nha] [W:thang nay] ra, khach tra truoc roi
+delete_task		chú ơi cháu xóa giúp chú [K:đi câu] à, ừ xóa đi
+delete_task		đừng giữ [K:học nấu phở] làm gì
+delete_task		scrap the task [K:redesign footer]
+delete_task		phiền bạn xóa đầu việc [K:lập bảng so sánh giá] giúp
+delete_task		vụ [K:đi phượt] bể kèo rồi, xóa lẹ
+delete_task		xóa luôn [K:gửi hoa 8/3], năm sau tính
+delete_task		[K:thay rèm] thôi bỏ, tốn tiền
+delete_task		I don't need [K:renew magazine subscription] anymore, delete it
+delete_task		e xoa nham ko sao dau, cu xoa [K:dat com trua] di
+delete_task		tháo viec [K:trực đêm] [W:thu 7] xuống, doi ca rồi
+delete_task		clear [K:water the lawn] [W:today], the sprinklers ran
+delete_task		Bo qua va xoa han [K:tim hieu bao hiem nhan tho]
+delete_task		nè xoá [K:coi mắt] giùm cái, tui hông đi đâu
+delete_task		task [K:photo giấy khai sinh] thừa rồi nhe
+delete_task		mẹ bảo xóa [K:muối dưa], mua sẵn cho nhanh
+delete_task		[K:chuyển nhà] hoãn vô thời hạn, gỡ khỏi list đi
+delete_task		can you trash [K:the podcast idea]
+delete_task		khong can [K:in name card] nua sep bao the
+delete_task		Xin gỡ công việc [K:đăng ký tạm trú] giùm cô, công an làm hộ rồi
+delete_task		hủy [K:buổi tập văn nghệ] [W:tối nay], cả đội xin nghỉ
+delete_task		thằng nho ốm, xoá [K:di công viên] [W:cuoi tuần] giúp ba
+delete_task		wipe [K:draft blog post] off the board
+delete_task		hmm [K:mua cây mai] chắc khỏi, xóa đi ha
+delete_task		de nghi xoa muc [K:hop bao quy 4]
+update_task		Lịch [K:nộp bảo hiểm xã hội] bị lệch, sửa thành [W:ngày 12]
+update_task		tui bận đám cưới nên [K:sửa mái tôn] để [W:qua rằm] nghen
+update_task	p=high	[K:renew the SSL certificate] can not wait, top priority
+update_task	s=in_progress	đang ngồi làm [K:phân loại chứng từ] nè chị ơi
+update_task	s=todo	[K:move the database] has not started yet, set it back
+update_task		hen lai [K:an toi voi doi tac] vao [W:toi thu 6] giup anh

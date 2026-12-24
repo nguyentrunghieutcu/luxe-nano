@@ -1,0 +1,185 @@
+# Written by a separate author who had not seen the training templates.
+# Its mistakes may be looked at while improving the model.
+create_task		[T:gửi báo giá cho anh Phúc] [W:trước 4h chiều nay]
+create_task		[W:thu 6 nay] phai [T:nop bai tieu luan triet] nha
+create_task		them viec [T:nhap them 20 thung nuoc suoi]
+create_task	r=weekly	[T:họp giao ban] [W:8h30 thứ 2] lặp lại hàng tuần
+create_task		tui cần [T:mua quà sinh nhật cho má] [W:trước ngày 12/1]
+create_task		[W:chieu nay] di [T:lay do giat ui]
+create_task	m	a ơi nhớ nhắc e [T:chốt sổ quỹ] [W:cuối ngày hôm nay] nhé
+create_task	r=monthly	[W:ngày 5] hàng tháng [T:thu tiền nhà trọ] nha, lặp theo tháng
+create_task		tao task [T:viet kich ban livestream sale tet]
+create_task		mình phải [T:ôn lại chương 3 xác suất] [W:tối nay] rồi
+create_task		nhớ ghi cho tui cái việc [T:sửa mái tôn sau nhà]
+create_task	m	đừng để mình quên [T:gia hạn tên miền] [W:ngày 28]
+create_task	p=medium	[T:cập nhật bảng lương tháng 12], mức ưu tiên trung bình
+create_task		Cô giáo dặn [W:thứ 5] [T:đóng quỹ lớp cho con], ghi vô giúp mẹ
+create_task		nhớ [T:backup database] trước khi deploy nha
+create_task		[W:sáng chủ nhật] [T:đi tảo mộ]
+create_task	m p=high	QUAN TRỌNG: nhắc tôi [T:ký hợp đồng thuê mặt bằng] [W:10h ngày mai] [B:trước 1 tiếng]
+create_task	m	remind me to [T:call the landlord] [W:tomorrow at 10am]
+create_task	p=high	urgent: [T:send the invoice to Daniel] [W:by Friday]
+create_task		need to [T:renew my passport] [W:before March]
+none		tai sao nhac hen hay bi tre vay
+none		hôm qua mình dời lịch họp rồi
+none		buồn quá ko muốn làm gì hết
+none		dịch giúp mình câu này sang tiếng Nhật
+none		thủ đô nước Úc là gì
+none		cái task hôm bữa mà
+none		pomodoro co tac dung that khong
+none		lam sao de ngu som hon
+none		giải thích closure trong javascript đi
+none		gia vang hom nay bao nhieu 1 chi
+none		đặt tên quán cà phê nào cho hay
+none		tui vừa xoá nhầm ảnh trong điện thoại, tiếc ghê
+none		so sánh iphone với samsung
+none		chị Ngọc bảo hàng về chậm 3 ngày
+none		tóm tắt truyện Kiều trong 5 dòng
+none		sao dạo này mình hay quên thế nhỉ
+none		uống cà phê lúc đói có hại không
+none		nhac nhieu qua nhuc dau ghe
+none		gọi điện cho mẹ ngay
+none		how do I center a div
+none		the meeting went better than I expected
+none		I set a timer yesterday and it never rang
+none		so anyway the thing is
+small_talk		hello ban
+small_talk		cảm ơn nhiều nhé
+small_talk		giỏi quá ta
+small_talk		dạ vâng ạ
+small_talk		uh dc roi
+small_talk		thanks bro
+small_talk		camon nhieu nha
+small_talk		hey there
+set_reminder		đặt nhắc cho việc [K:nộp thuế] [W:lúc 5h]
+set_reminder		việc [K:đóng học phí] hẹn chuông [W:thứ 2 tuần tới] giúp e
+set_reminder		bật nhắc việc [K:tưới lan] vào [W:6 giờ chiều]
+set_reminder		thêm lời nhắc [W:8h tối nay] cho task [K:soạn giáo án]
+set_reminder		Nhắc hẹn cho công việc [K:đối soát công nợ] [W:ngày 25]
+set_reminder		for my [K:tax filing] task, remind me [W:next Monday morning]
+update_task		dời [K:họp với bên in] sang [W:thứ 5]
+update_task	s=in_progress	mình bắt đầu làm [K:landing page] rồi, chuyển sang đang làm đi
+update_task		doi han [K:nop do an] qua [W:ngay 10/1] nha
+update_task		cái việc [K:khám răng cho bé] lùi qua [W:tuần sau] nhé
+update_task	s=in_progress	đang làm dở [K:bảng chấm công], đổi trạng thái giúp c
+update_task	p=high	mark [K:security patch] as high priority
+complete_task		xong cái [K:báo cáo doanh số] rồi nha
+complete_task		tick [K:tập gym] giúp mình
+complete_task		mình vừa [K:gửi hàng cho khách Đà Nẵng] xong, gạch đi
+complete_task		Task [K:rửa xe] ok rồi đó
+complete_task		em làm xong [K:bài tập lý] rùi ạ
+complete_task		mark [K:grocery shopping] as done
+delete_task		xoa viec [K:di sieu thi]
+delete_task		bỏ task [K:học đàn] đi, nghỉ rồi
+delete_task		cái [K:đặt bánh kem] ko cần nữa, xoá luôn
+delete_task		xoa dum t viec [K:in danh thiep]
+delete_task		remove [K:gym session] from my list
+delete_task		dẹp cái việc [K:sơn móng] đó đi má
+list_tasks		[W:mai] co viec gi
+list_tasks		[W:tuần này] tui còn những gì phải làm
+list_tasks		[W:hom nay] minh co lich gi ko
+list_tasks		còn deadline nào [W:trước thứ 6] không
+list_tasks		liet ke viec chua lam
+list_tasks		did I already do the [K:insurance renewal]?
+break_down		chia nhỏ viec [K:tổ chức tiệc tất niên] ra giup mình
+break_down		tách task [K:dọn nhà đón tết] thành: [S:lau cửa kính], [S:giặt rèm], [S:vứt đồ cũ]
+break_down		phan ra [K:ra mat website moi] thanh cac buoc
+break_down		[K:kiểm toán cuối năm] bẻ nhỏ ra được hông
+break_down		lên các bước cho việc [K:sửa phòng trọ] đi e
+break_down		split [K:app launch] into [S:store screenshots], [S:privacy policy] and [S:beta testing]
+start_focus		bắt đầu tập trung [D:25 phút]
+start_focus		mình cần focus [D:1 tiếng] làm [K:đồ án]
+start_focus		tap trung [D:50p] hoc [K:tu vung tieng anh]
+start_focus		giờ tui ngồi [K:soạn hợp đồng] đây, canh tập trung giùm
+start_focus		cho e một phiên tập trung ôn [K:sử] với
+start_focus		let's do a [D:30 min] deep work block
+pause_focus		tam dung chut
+pause_focus		dừng đồng hồ tạm thời giúp mình
+pause_focus		tam dung pomodoro
+pause_focus		hold lại đã e
+pause_focus		tạm ngưng cái đếm giờ
+pause_focus		hang on, pause my session
+resume_focus		tiep tuc nao
+resume_focus		resume pomodoro
+resume_focus		xong việc đột xuất rồi, đếm tiếp nha
+resume_focus		quay lại làm thôi, bật tiếp đi
+resume_focus		chay tiep nhe
+resume_focus		unpause it please
+stop_focus		dừng hẳn phiên tập trung
+stop_focus		ket thuc focus
+stop_focus		tat che do tap trung
+stop_focus		em xin dừng phiên này ạ
+stop_focus		tắt đếm ngược
+stop_focus		stop the pomodoro, I'm done for today
+set_timer		hẹn gio [D:10 phút]
+set_timer		canh [D:45p] [T:ủ bột] giùm mẹ
+set_timer		đặt timer [D:1 tiếng rưỡi]
+set_timer		hen gio [D:20p] [T:ngam dau]
+set_timer		cho cái đồng hồ [D:nửa tiếng] [T:ngủ trưa] nhe
+set_timer		đếm ngược [D:2 tiếng] giúp tớ
+add_note		ghi lại: [C:mật khẩu wifi quán mới đổi, nhớ báo khách]
+add_note		lưu vào ghi chú [C:ý tưởng combo trà + bánh giá 45k]
+add_note		chép lại cái này nè [C:STK nhận cọc xem trong nhóm Zalo kế toán]
+add_note		ghi nhanh [C:API bên đối tác giới hạn 100 request/phút]
+add_note		thêm note [C:phòng họp tầng 3 máy chiếu bị hư]
+add_note		ghi giup [C:xin me cong thuc nau pho]
+find_note		tìm ghi chú về [Q:wifi quán]
+find_note		mo lai ghi chu hom truoc
+find_note		mình có ghi gì về [Q:anh Long] không nhỉ
+find_note		xem ghi chu [Q:hop phu huynh]
+find_note		search notes for [Q:docker commands]
+find_note		kiếm lại note [Q:idea cho kênh tiktok] hộ cái
+add_mantra		thêm câu thần chú: [C:làm xong còn hơn làm đẹp]
+add_mantra		đặt châm ngôn của mình là [C:mỗi ngày tốt hơn 1%]
+add_mantra		lưu câu tự nhủ này: [C:mình làm được mà]
+add_mantra		mantra moi: [C:hit tho sau roi lam]
+add_mantra		them than chu [C:moi lan mot viec thoi]
+add_mantra		thêm vô mantra giùm tui câu [C:bớt lo, làm tới đi]
+add_quote		thêm trích dẫn [C:"Học, học nữa, học mãi" - Lênin]
+add_quote		thêm vào danh sách câu hay: [C:Đi một ngày đàng học một sàng khôn]
+add_quote		quote nè: [C:Muốn đi xa thì đi cùng nhau]
+add_quote		them danh ngon [C:That bai la me thanh cong]
+add_quote		add this quote [C:Simplicity is the ultimate sophistication, Leonardo da Vinci]
+add_quote		luu cau nay vao quote [C:An qua nho ke trong cay]
+open_site		mo [Q:youtube]
+open_site		mo [Q:gmail] giup minh
+open_site		open [Q:github] pls
+open_site		qua [Q:Google Drive] đi
+open_site		mở web [Q:trường đại học Bách Khoa] giùm con
+open_site		mở giúp chị cái [Q:zalo web]
+search_web		tìm trên google [Q:quán bún bò ngon quận 3]
+search_web		gg giùm [Q:lịch nghỉ tết 2027]
+search_web		lên mạng kiếm [Q:mẫu hợp đồng thuê nhà] đi
+search_web		tìm kiếm [Q:giá vé xe Huế đi Đà Nẵng]
+search_web		kiếm thông tin [Q:học bổng du học Hàn] trên web giúp em
+search_web		tìm xem [Q:thủ tục xin visa Nhật] trên mạng
+play_music		bat nhac di
+play_music		mở bài [Q:Nơi này có anh]
+play_music		mo nhac [Q:khong loi] de hoc
+play_music		mở tí nhạc [Q:bolero] cho ba nghe
+play_music		quẩy nhạc lên nào
+play_music		put on [Q:Taylor Swift]
+stop_music		tat nhac
+stop_music		tat nhac di on qua
+stop_music		off nhạc nha
+stop_music		tắt cái playlist đó đi e
+stop_music		nhạc nhẽo gì tắt hết đi
+stop_music		tắt giùm bài đang hát với
+get_weather		[W:hom nay] troi the nao
+get_weather		thời tiết [P:Đà Lạt] [W:cuối tuần này]
+get_weather		[W:chiều nay] có cần mang áo mưa ko
+get_weather		xem dự báo nhiệt độ
+get_weather		troi [W:toi nay] co ret khong
+get_weather		[W:sang mai] co mua khong ta
+change_background		doi hinh nen di
+change_background		cho cái background [Q:núi tuyết] nha
+change_background		hình này chán quá, đổi tấm [Q:rừng thông] đi
+change_background		thay nen [Q:hoa dao] cho co khong khi tet
+change_background		kiếm tấm khác làm nền nha
+change_background		change the background to [Q:a desert at sunset]
+set_theme	t=dark	bat che do toi
+set_theme	t=light	đổi sang giao diện sáng
+set_theme	t=light	bat che do sang len
+set_theme	t=dark	giao dien toi nha
+set_theme	t=dark	dark theme
+set_theme	t=dark	nen den di cho do moi mat

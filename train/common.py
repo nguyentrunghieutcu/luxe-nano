@@ -1,12 +1,21 @@
 import json, re, unicodedata
 import torch, torch.nn as nn, torch.nn.functional as F
 
-INTENTS = ["none", "create_task", "set_reminder", "complete_task", "update_task", "start_focus", "break_down", "add_note", "add_mantra", "add_quote"]
+INTENTS = ["none", "create_task", "set_reminder", "complete_task", "update_task", "start_focus", "break_down", "add_note", "add_mantra", "add_quote",
+           "delete_task", "list_tasks", "pause_focus", "resume_focus", "stop_focus", "set_timer", "open_site", "search_web", "play_music", "stop_music",
+           "get_weather", "change_background", "set_theme", "find_note", "small_talk"]
+THEME = ["none", "dark", "light"]
 PRIORITY = ["none", "low", "medium", "high"]
 REPEAT = ["none", "daily", "weekly", "monthly"]
 STATUS = ["none", "todo", "in_progress", "done"]
-TAGS = ["O"] + [f"{b}-{t}" for t in "TWKCSBD" for b in "BI"]
-HEADS = {"intent": INTENTS, "priority": PRIORITY, "repeat": REPEAT, "status": STATUS, "remind": [0, 1]}
+TAGS = ["O"] + [f"{b}-{t}" for t in "TWKCSBDQP" for b in "BI"]
+HEADS = {"intent": INTENTS, "priority": PRIORITY, "repeat": REPEAT, "status": STATUS, "remind": [0, 1], "theme": THEME}
+# Which spans each command can have; anything else the tagger says is ignored.
+ALLOWED = {"create_task": "TWB", "set_reminder": "KWB", "complete_task": "K", "update_task": "KW", "start_focus": "DK", "break_down": "KS", "add_note": "C", "add_mantra": "C", "add_quote": "C",
+           "delete_task": "KW", "list_tasks": "WK", "set_timer": "DT", "open_site": "Q", "search_web": "Q", "play_music": "Q", "get_weather": "WP", "change_background": "Q", "find_note": "Q"}
+SINGLE = "KCQPD"  # at most one per command, so pieces of it belong together
+# A title or step cut in two by a word or two is one piece, unless one of these words stands between the parts.
+SPLIT = ["và", "va", "rồi", "roi", "với", "voi", "and", "then", "sau", "xong", "or", "hoặc", "hoac"]
 MAX_LEN = 96
 WORD = re.compile(r"[^\W_]+(?:[\u0300-\u036f][^\W_]*)*|[^\w\s]|_")
 
@@ -102,24 +111,38 @@ def read_eval(path="eval/commands.tsv"):
         for m in re.finditer(r"\[([A-Z]):([^\]]+)\]|([^\[]+)", marked):
             if m[1]: spans.append((m[1], len(text), len(text) + len(m[2]))); text += m[2]
             else: text += m[3]
-        rows.append({"text": text, "intent": intent, "priority": f.get("p", "none"), "repeat": f.get("r", "none"), "status": f.get("s", "none"), "remind": int(bool(f.get("m"))), "spans": [(l, text[a:b]) for l, a, b in spans]})
+        rows.append({"text": text, "intent": intent, "priority": f.get("p", "none"), "repeat": f.get("r", "none"), "status": f.get("s", "none"), "theme": f.get("t", "none"), "remind": int(bool(f.get("m"))), "spans": [(l, text[a:b]) for l, a, b in spans]})
     return rows
 
 
 
 
-def decode(text, matches, tags):
-    spans, prev = [], "O"
-    for m, t in zip(matches, tags):
+def decode(text, matches, logits, intent):
+    """Spans from the per-word scores, choosing only among the labels the command can have. Returns (spans, confidence)."""
+    allowed = ALLOWED.get(intent, "")
+    ids = [i for i, t in enumerate(TAGS) if t == "O" or t[2:] in allowed]
+    probs = logits.softmax(-1)
+    spans, prev, sure = [], "O", 1.0
+    for m, row, p in zip(matches, logits, probs):
+        best = max(ids, key=lambda i: row[i].item())
+        sure = min(sure, p[best].item())
+        t = TAGS[best]
         if t != "O":
-            if t[0] == "I" and prev != "O" and prev[2:] == t[2:]: spans[-1][2] = m.end()
+            if t[0] == "I" and prev[2:] == t[2:]: spans[-1][2] = m.end()
             else: spans.append([t[2:], m.start(), m.end()])
         prev = t
-    return [(l, text[a:b]) for l, a, b in spans]
+    joined = []
+    for s in spans:
+        same = joined and joined[-1][0] == s[0]
+        gap = text[joined[-1][2] : s[1]].strip() if same else ""
+        near = same and re.fullmatch(r"[\w\s]*", gap) and len(gap.split()) <= (2 if s[0] in "TS" else 0) and not set(gap.lower().split()) & set(SPLIT)
+        if same and (s[0] in SINGLE or near): joined[-1][2] = s[2]
+        else: joined.append(s)
+    return [(l, text[a:b]) for l, a, b in joined], sure
 
 
 @torch.no_grad()
-def evaluate(model, tok, rows, device, show=0):
+def evaluate(model, tok, rows, device, show=0, scores=None):
     model.eval()
     ok = {k: 0 for k in ["all", "spans", *HEADS]}
     bad = []
@@ -133,10 +156,13 @@ def evaluate(model, tok, rows, device, show=0):
         if pred["intent"] != "create_task": pred["remind"], pred["repeat"] = 0, "none"
         if pred["intent"] not in ("create_task", "update_task"): pred["priority"] = "none"
         if pred["intent"] != "update_task": pred["status"] = "none"
-        got = decode(text, ms, [TAGS[i] for i in tags[0].argmax(-1)[first].tolist()]) if pred["intent"] != "none" else []
+        if pred["intent"] != "set_theme": pred["theme"] = "none"
+        got, sure = decode(text, ms, tags[0][first].float().cpu(), pred["intent"])
+        sure *= heads[0][0].float().softmax(-1).max().item()
         hit = {k: pred[k] == r[k] for k in HEADS}
         hit["spans"] = sorted(got) == sorted(r["spans"])
         hit["all"] = all(hit.values())
+        if scores is not None: scores.append((sure, hit["all"]))
         for k in ok: ok[k] += hit[k]
         if not hit["all"]: bad.append((r["text"], {k: (pred[k], r[k]) for k in HEADS if pred[k] != r[k]}, [] if hit["spans"] else [got, r["spans"]]))
     for b in bad[:show]: print("  x", *b)

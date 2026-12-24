@@ -1,6 +1,6 @@
 {
   "name": "luxe-nano",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "A tiny on-device command model for Chrome extensions, in Vietnamese and English",
   "type": "module",

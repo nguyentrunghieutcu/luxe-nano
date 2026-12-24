@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luxe Nano: gõ một câu lệnh, xem model hiểu gì</title>
-<meta name="description" content="Model 17 MB hiểu câu lệnh tiếng Việt và tiếng Anh, chạy ngay trong trình duyệt. A 17 MB command model running in your browser.">
+<meta name="description" content="Model 18 MB hiểu câu lệnh tiếng Việt và tiếng Anh, chạy ngay trong trình duyệt. A 18 MB command model running in your browser.">
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14122b" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Luxe Nano: gõ một câu lệnh, xem model hiểu gì">
-<meta property="og:description" content="Model 17 MB chạy ngay trong trình duyệt của bạn. Câu bạn gõ không được gửi đi đâu.">
+<meta property="og:description" content="Model 18 MB chạy ngay trong trình duyệt của bạn. Câu bạn gõ không được gửi đi đâu.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 5 29 27H3Z' fill='%237C5CFF' stroke='%237C5CFF' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
       <div class="mirror" id="mirror" aria-hidden="true"></div>
       <textarea id="input" rows="1" maxlength="300" autocomplete="off" spellcheck="false" enterkeyhint="done"></textarea>
     </div>
-    <div class="menu" id="menu" role="menu" hidden></div>
+    <div class="menu" id="menu" hidden><div class="grid" id="grid" role="menu"></div></div>
   </div>
 
   <div class="under">
@@ -52,13 +52,14 @@
         <span data-t="tabAfter"></span>
       </span>
       <span>
-        <button type="button" id="key" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><kbd>/</kbd></button>
+        <button type="button" id="key" aria-haspopup="menu" aria-expanded="false" aria-controls="grid"><kbd>/</kbd></button>
         <span data-t="keyAfter"></span>
       </span>
     </p>
     <p id="status" role="status"></p>
     <button type="button" id="retry" data-t="retry" hidden></button>
     <p id="line" hidden><strong id="intent"></strong><span id="flags"></span> <span id="time"></span></p>
+    <p id="legend" aria-hidden="true" hidden></p>
     <p id="note"></p>
   </div>
   <p class="sr-only" id="announce" aria-live="polite"></p>

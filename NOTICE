@@ -3,3 +3,9 @@ Luxe Nano
 The model weights start from Multilingual-MiniLM-L12-H384,
 Copyright (c) Microsoft Corporation, also under the MIT License.
 https://huggingface.co/microsoft/Multilingual-MiniLM-L12-H384
+
+Training used part of MASSIVE 1.1, Copyright Amazon.com, Inc. or its affiliates,
+under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+Sentences were selected and relabelled for this model; the dataset is not included here.
+https://github.com/alexa/massive
+https://creativecommons.org/licenses/by/4.0/

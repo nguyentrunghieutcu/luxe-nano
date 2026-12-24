@@ -91,7 +91,7 @@ start_focus		giờ mình muốn tập trung làm [K:slide]
 start_focus		bat dau tap trung [D:30 phut]
 start_focus		start a [D:25 min] focus session
 start_focus		focus on [K:landing page] for [D:an hour]
-start_focus		hẹn giờ [D:20 phút] làm [K:kế hoạch tháng 1]
+set_timer		hẹn giờ [D:20 phút] làm [T:kế hoạch tháng 1]
 start_focus		vô mode tập trung [D:90 phút] đi
 break_down		chia nhỏ việc [K:ra mắt sản phẩm]
 break_down		tách task [K:làm website] thành các bước
@@ -116,25 +116,25 @@ add_mantra		cho câu này làm mantra: [C:Bình tĩnh mà sống]
 add_quote		thêm trích dẫn [C:Stay hungry, stay foolish - Steve Jobs]
 add_quote		lưu câu nói hay: [C:Đi một ngày đàng học một sàng khôn]
 add_quote		save this quote: [C:Less is more — Mies van der Rohe]
-none		hôm nay thời tiết thế nào
+get_weather		[W:hôm nay] thời tiết thế nào
 none		bạn là ai
-none		mình có bao nhiêu việc chưa xong?
-none		hôm nay nên làm gì trước
+list_tasks		mình có bao nhiêu việc chưa xong?
+list_tasks		[W:hôm nay] nên làm gì trước
 none		viết giúp mình email xin nghỉ phép
 none		dịch câu này sang tiếng Anh: tôi yêu Việt Nam
 none		cách tập trung hiệu quả là gì?
-none		cảm ơn nha
-none		hello
-none		tóm tắt các task của mình
+small_talk		cảm ơn nha
+small_talk		hello
+list_tasks		tóm tắt các task của mình
 none		tại sao mình hay trì hoãn vậy
 none		chán quá
 none		giải thích phương pháp pomodoro
-none		what should I do today?
-none		thanks!
+list_tasks		what should I do [W:today]?
+small_talk		thanks!
 none		how do I stay focused?
 none		mai là thứ mấy
 none		kể chuyện cười đi
 none		1 usd bằng bao nhiêu tiền việt
-none		ok
+small_talk		ok
 none		họp team có cần chuẩn bị gì không?
-none		task nào đang trễ hạn
+list_tasks		task nào đang trễ hạn

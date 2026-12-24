@@ -1,3 +1,5 @@
+import { markGlyph, tileGlyph } from "./glyphs.js";
+
 const TEXT = {
   vi: {
     title: "Luxe Nano: gõ một câu lệnh, xem model hiểu gì",
@@ -8,30 +10,21 @@ const TEXT = {
     tabAfter: "để thử câu này,",
     keyAfter: "để xem câu mẫu.",
     examplesMenu: "Câu mẫu",
-    footer: "Luxe Nano, 17 MB, chạy trên máy bạn",
+    footer: "Luxe Nano, 18 MB, chạy trên máy bạn",
     loading: "Đang tải model",
     failed: "Không tải hoặc chạy được model. Kiểm tra mạng rồi thử lại.",
     retry: "Thử lại",
     truncated: "Câu quá dài, phần cuối chưa được đọc.",
-    notCommand: "Không phải lệnh",
     notCommandNote: "Model này chỉ hiểu lệnh, không trò chuyện hay trả lời câu hỏi.",
     time: (ms) => `${ms} ms trên máy bạn`,
     report: "Báo câu hiểu sai",
     reportNote: "Câu này sẽ hiện công khai trên GitHub khi bạn gửi.",
     issueTitle: "Hiểu sai",
     issueBody: (text, intent) => `Câu: ${text}\nModel hiểu: ${intent}\nMong đợi: `,
-    labels: { T: "Tên việc", W: "Khi nào", K: "Việc đã có", C: "Nội dung", S: "Bước", B: "Nhắc trước", D: "Thời lượng" },
-    intents: {
-      create_task: "Tạo việc mới",
-      set_reminder: "Đặt nhắc",
-      update_task: "Sửa việc",
-      complete_task: "Đánh dấu xong",
-      start_focus: "Bật tập trung",
-      break_down: "Thêm các bước",
-      add_note: "Ghi chú",
-      add_mantra: "Lưu mantra",
-      add_quote: "Lưu trích dẫn",
-    },
+    smallTalk: "Câu xã giao",
+    unsure: "Model không chắc câu này.",
+    theme: { dark: "Giao diện tối", light: "Giao diện sáng" },
+    labels: { T: "Tên việc", W: "Khi nào", K: "Việc đã có", C: "Nội dung", S: "Bước", B: "Nhắc trước", D: "Thời lượng", Q: "Cần tìm / mở", P: "Nơi" },
     remind: "Có nhắc",
     repeat: { daily: "Lặp lại hằng ngày", weekly: "Lặp lại hằng tuần", monthly: "Lặp lại hằng tháng" },
     priority: { low: "Ưu tiên thấp", medium: "Ưu tiên vừa", high: "Ưu tiên cao" },
@@ -46,30 +39,21 @@ const TEXT = {
     tabAfter: "to try this one,",
     keyAfter: "to see examples.",
     examplesMenu: "Examples",
-    footer: "Luxe Nano, 17 MB, runs on your device",
+    footer: "Luxe Nano, 18 MB, runs on your device",
     loading: "Loading the model",
     failed: "The model could not be loaded or run. Check your connection and try again.",
     retry: "Try again",
     truncated: "The sentence is too long, so its end was not read.",
-    notCommand: "Not a command",
     notCommandNote: "This model only understands commands. It does not chat or answer questions.",
     time: (ms) => `${ms} ms on your device`,
     report: "Report a wrong reading",
     reportNote: "This sentence will be public on GitHub once you submit it.",
     issueTitle: "Wrong reading",
     issueBody: (text, intent) => `Sentence: ${text}\nModel read it as: ${intent}\nExpected: `,
-    labels: { T: "Title", W: "When", K: "Existing task", C: "Content", S: "Step", B: "Remind before", D: "Duration" },
-    intents: {
-      create_task: "Create a task",
-      set_reminder: "Set a reminder",
-      update_task: "Update a task",
-      complete_task: "Mark done",
-      start_focus: "Start a focus session",
-      break_down: "Add steps",
-      add_note: "Take a note",
-      add_mantra: "Save a mantra",
-      add_quote: "Save a quote",
-    },
+    smallTalk: "Small talk",
+    unsure: "The model is not sure about this one.",
+    theme: { dark: "Dark", light: "Light" },
+    labels: { T: "Title", W: "When", K: "Existing task", C: "Content", S: "Step", B: "Remind before", D: "Duration", Q: "Target", P: "Place" },
     remind: "Reminder on",
     repeat: { daily: "Repeats daily", weekly: "Repeats weekly", monthly: "Repeats monthly" },
     priority: { low: "Low priority", medium: "Medium priority", high: "High priority" },
@@ -77,25 +61,40 @@ const TEXT = {
   },
 };
 
-const EXAMPLES = [
-  ["create_task", "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng"],
-  ["create_task", "mai đi khám răng, chiều thứ 6 nộp thuế"],
-  ["set_reminder", "nhắc việc báo cáo thuế lúc 3h chiều mai"],
-  ["update_task", "doi hop team sang thu 5"],
-  ["complete_task", "xong mua sữa rồi nha"],
-  ["start_focus", "cho mình nửa tiếng tập trung làm báo cáo thuế"],
-  ["break_down", "tách việc họp team thành đặt phòng, gửi lịch, soạn nội dung"],
-  ["add_note", "note lại giúp mình khách thích màu xanh, size 42"],
-  ["add_mantra", "thêm mantra Chậm mà chắc"],
-  ["add_quote", "lưu quote Có công mài sắt có ngày nên kim"],
-  ["create_task", "call the bank tomorrow 2pm, remind me 30 minutes before"],
-  ["none", "tại sao trời xanh"],
+const COMMANDS = [
+  { intent: "create_task", vi: "Tạo việc", en: "New task", example: "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng" },
+  { intent: "set_reminder", vi: "Đặt nhắc", en: "Reminder", example: "nhắc việc báo cáo thuế lúc 3h chiều mai" },
+  { intent: "update_task", vi: "Sửa việc", en: "Edit task", example: "doi hop team sang thu 5" },
+  { intent: "complete_task", vi: "Xong việc", en: "Mark done", example: "xong mua sữa rồi nha" },
+  { intent: "delete_task", vi: "Xoá việc", en: "Delete task", example: "bỏ việc mua sữa giúp mình" },
+  { intent: "list_tasks", vi: "Xem việc", en: "List tasks", example: "chiều nay mình có việc gì" },
+  { intent: "break_down", vi: "Chia bước", en: "Add steps", example: "tách việc họp team thành đặt phòng, gửi lịch, soạn nội dung" },
+  { intent: "start_focus", vi: "Tập trung", en: "Focus", example: "cho mình nửa tiếng tập trung làm báo cáo thuế" },
+  { intent: "pause_focus", vi: "Tạm dừng", en: "Pause", example: "dừng đồng hồ một lát" },
+  { intent: "resume_focus", vi: "Tiếp tục", en: "Resume", example: "chạy tiếp phiên tập trung đi" },
+  { intent: "stop_focus", vi: "Kết thúc", en: "End focus", example: "kết thúc phiên tập trung" },
+  { intent: "set_timer", vi: "Hẹn giờ", en: "Timer", example: "hẹn giờ 10 phút luộc trứng" },
+  { intent: "add_note", vi: "Ghi chú", en: "Note", example: "note lại giúp mình khách thích màu xanh, size 42" },
+  { intent: "find_note", vi: "Tìm ghi chú", en: "Find note", example: "tìm ghi chú về hợp đồng Minh Long" },
+  { intent: "add_mantra", vi: "Mantra", en: "Mantra", example: "thêm mantra Chậm mà chắc" },
+  { intent: "add_quote", vi: "Trích dẫn", en: "Quote", example: "lưu quote Có công mài sắt có ngày nên kim" },
+  { intent: "open_site", vi: "Mở trang", en: "Open site", example: "mở youtube giúp mình" },
+  { intent: "search_web", vi: "Tìm web", en: "Web search", example: "tra google cách nấu phở bò" },
+  { intent: "play_music", vi: "Bật nhạc", en: "Play music", example: "bật nhạc lofi nhẹ nhàng" },
+  { intent: "stop_music", vi: "Tắt nhạc", en: "Stop music", example: "tắt nhạc đi" },
+  { intent: "get_weather", vi: "Thời tiết", en: "Weather", example: "cuối tuần Đà Lạt có mưa không" },
+  { intent: "change_background", vi: "Hình nền", en: "Background", example: "đổi hình nền sang biển" },
+  { intent: "set_theme", vi: "Sáng tối", en: "Theme", example: "bật chế độ tối" },
+  { intent: "small_talk", vi: "Xã giao", en: "Small talk", example: "cảm ơn nha" },
+  { intent: "none", vi: "Không phải lệnh", en: "Not a command", example: "tại sao trời xanh" },
 ];
+const ENGLISH_EXAMPLE = "call the bank tomorrow 2pm, remind me 30 minutes before";
 
 const $ = (id) => document.getElementById(id);
 const input = $("input");
 const mirror = $("mirror");
 const menu = $("menu");
+const grid = $("grid");
 const key = $("key");
 const element = (tag, text, className = "") => {
   const node = document.createElement(tag);
@@ -124,6 +123,10 @@ let marked = new Set();
 let debounce;
 let announceTimer;
 let example = 0; // the one shown as the placeholder
+// What the model can do; replaced by the loaded vocabulary's list.
+let known = ["none", "create_task", "set_reminder", "update_task", "complete_task", "start_focus", "break_down", "add_note", "add_mantra", "add_quote"];
+const available = () => COMMANDS.filter((command) => known.includes(command.intent));
+const rotation = () => [...available().map((command) => command.example), ENGLISH_EXAMPLE];
 
 // Offsets from the model are into the NFC form of the text.
 const sentence = () => input.value.normalize("NFC");
@@ -140,34 +143,17 @@ const drawMarks = (fresh = new Set()) => {
     const mark = element("mark", "", span.label);
     if (fresh.has(span.label + seen[span.label])) mark.classList.add("new");
     const anchor = element("span", "", "anchor");
-    anchor.append(element("span", t.labels[span.label], "tag"));
+    anchor.append(markGlyph(span.label));
     mark.append(anchor, span.text);
     nodes.push(text.slice(at, span.start), mark);
     at = span.end;
   }
   // The zero width space gives an empty field the height of one line.
   mirror.replaceChildren(...nodes, `${text.slice(at)}\u200b`);
-  placeTags();
-};
-
-// Moves a label sideways when it would cover the one before it or leave the field.
-const placeTags = () => {
-  const edge = mirror.getBoundingClientRect().right - 4;
-  const tags = [...mirror.querySelectorAll(".tag")];
-  for (const tag of tags) tag.style.translate = "";
-  let before = null;
-  for (const tag of tags) {
-    const box = tag.getBoundingClientRect();
-    const sameLine = before && Math.abs(before.top - box.top) < 4;
-    let shift = sameLine ? Math.max(0, before.right + 2 - box.left) : 0;
-    if (box.right + shift > edge) shift = edge - box.right;
-    if (shift) tag.style.translate = `${shift}px`;
-    before = { top: box.top, right: box.right + shift };
-  }
 };
 
 const hasText = () => input.value.trim() !== "";
-const nameOf = (intent) => (intent === "none" ? t.notCommand : t.intents[intent]);
+const nameOf = (intent) => (intent === "small_talk" ? t.smallTalk : (COMMANDS.find((c) => c.intent === intent)?.[lang] ?? intent));
 
 // Hint, progress, failure and the answer share the space under the field.
 const drawStatus = () => {
@@ -178,6 +164,7 @@ const drawStatus = () => {
   $("hint").hidden = Boolean(hasText() || failure || !ready);
   $("keyline").hidden = Boolean(hasText() || failure);
   $("line").hidden = Boolean(!last || failure);
+  $("legend").hidden = Boolean(!last || failure);
   $("note").hidden = Boolean(!last || failure);
 };
 
@@ -204,11 +191,19 @@ const drawResult = () => {
   }
 
   const { result, ms } = last;
-  const flags = [result.remind && t.remind, t.repeat[result.repeat], t.priority[result.priority], t.status[result.status]].filter(Boolean);
+  const flags = [result.remind && t.remind, t.repeat[result.repeat], t.priority[result.priority], t.status[result.status], t.theme[result.theme]].filter(Boolean);
   $("intent").textContent = nameOf(result.intent);
   $("flags").textContent = flags.map((flag) => `, ${flag.toLocaleLowerCase(lang)}`).join("");
   $("time").textContent = t.time(ms.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
-  $("note").textContent = result.intent === "none" ? t.notCommandNote : "";
+  $("note").textContent = [result.intent === "none" && t.notCommandNote, result.sure === false && t.unsure].filter(Boolean).join(" ");
+  // Each label is named once here; the sentence itself only carries its shape.
+  $("legend").replaceChildren(
+    ...[...new Set(result.spans.map((s) => s.label))].map((label) => {
+      const entry = element("span", "", label);
+      entry.append(markGlyph(label), t.labels[label]);
+      return entry;
+    }),
+  );
 
   clearTimeout(announceTimer);
   announceTimer = setTimeout(() => {
@@ -251,6 +246,8 @@ const startWorker = () => {
     }
     if (data.type === "ready") {
       ready = true;
+      known = data.intents;
+      buildMenu();
       send();
     }
     if (data.type === "result") {
@@ -283,9 +280,9 @@ const setLang = (next) => {
   document.documentElement.lang = lang;
   document.title = t.title;
   input.setAttribute("aria-label", t.field);
-  menu.setAttribute("aria-label", t.examplesMenu);
+  grid.setAttribute("aria-label", t.examplesMenu);
   key.setAttribute("aria-label", `${t.examplesMenu} (/)`);
-  menu.querySelectorAll("button").forEach((item, i) => (item.firstChild.textContent = nameOf(EXAMPLES[i][0])));
+  buildMenu();
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = t[node.dataset.t];
   for (const button of document.querySelectorAll("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === lang);
   drawMarks();
@@ -307,38 +304,53 @@ for (const button of document.querySelectorAll("[data-lang]")) {
 const openMenu = () => {
   menu.hidden = false;
   key.setAttribute("aria-expanded", "true");
-  menu.scrollTop = 0;
-  menu.querySelector("button").focus({ preventScroll: true });
+  grid.scrollTop = 0;
+  grid.firstChild.focus({ preventScroll: true });
 };
 const closeMenu = (refocus = true) => {
   menu.hidden = true;
   key.setAttribute("aria-expanded", "false");
+  showExample(example); // drop the preview
   if (refocus) input.focus();
 };
 
-menu.append(
-  ...EXAMPLES.map(([, text]) => {
-    const item = element("button", "");
-    item.type = "button";
-    item.tabIndex = -1;
-    item.setAttribute("role", "menuitem");
-    item.append(element("span", ""), element("span", text));
-    item.addEventListener("click", () => {
-      input.value = text;
-      closeMenu();
-      changed(0);
-    });
-    return item;
-  }),
-);
+function buildMenu() {
+  const focused = [...grid.children].indexOf(document.activeElement);
+  grid.replaceChildren(
+    ...available().map((command) => {
+      const item = element("button", "");
+      item.type = "button";
+      item.tabIndex = -1;
+      item.setAttribute("role", "menuitem");
+      item.setAttribute("aria-description", command.example);
+      item.append(tileGlyph(command.intent), element("span", command[lang]));
+      const preview = () => (input.placeholder = command.example);
+      item.addEventListener("pointerenter", preview);
+      item.addEventListener("focus", preview);
+      item.addEventListener("click", () => {
+        input.value = command.example;
+        closeMenu();
+        changed(0);
+      });
+      return item;
+    }),
+  );
+  if (focused >= 0) grid.children[focused].focus();
+}
 
-menu.addEventListener("keydown", (event) => {
-  const items = [...menu.children];
+grid.addEventListener("keydown", (event) => {
+  const items = [...grid.children];
   const at = items.indexOf(document.activeElement);
-  const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[event.key];
+  const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+  const count = items.length;
+  const column = at % columns;
+  // Up and down stay in their column; a short last row takes the last tile.
+  const below = at + columns < count ? at + columns : Math.floor(at / columns) < Math.floor((count - 1) / columns) ? count - 1 : column;
+  const above = at >= columns ? at - columns : column + columns * Math.floor((count - 1 - column) / columns);
+  const to = { ArrowRight: (at + 1) % count, ArrowLeft: (at - 1 + count) % count, ArrowDown: below, ArrowUp: above, Home: 0, End: count - 1 }[event.key];
   if (to !== undefined) {
     event.preventDefault();
-    items[(to + items.length) % items.length].focus();
+    items[to].focus();
   } else if (event.key === "Escape") {
     event.preventDefault();
     closeMenu();
@@ -368,7 +380,7 @@ input.addEventListener("input", (event) => {
 });
 /** Types the example that is showing as the placeholder. */
 function fillShown() {
-  input.value = EXAMPLES[example][1];
+  input.value = rotation()[example];
   input.focus();
   input.setSelectionRange(input.value.length, input.value.length);
   changed(0);
@@ -384,19 +396,16 @@ input.addEventListener("keydown", (event) => {
 $("tab").addEventListener("click", fillShown);
 
 const showExample = (index) => {
-  example = index % EXAMPLES.length;
-  input.placeholder = EXAMPLES[example][1];
+  example = index % rotation().length;
+  input.placeholder = rotation()[example];
 };
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 setInterval(() => {
-  if (!input.value && !still.matches) showExample(example + 1);
+  if (!input.value && menu.hidden && !still.matches) showExample(example + 1);
 }, 4000);
 
 $("retry").addEventListener("click", startWorker);
-new ResizeObserver(placeTags).observe(mirror);
-document.fonts.ready.then(placeTags);
-
-showExample(lang === "vi" ? 0 : 8);
+showExample(lang === "vi" ? 0 : rotation().length - 1);
 setLang(lang);
 startWorker();
 if (matchMedia("(hover: hover)").matches) input.focus();
