@@ -1,0 +1,33 @@
+# Lines from notes: is there something to do? Same format as the other sets.
+none		Khách thích bản thiết kế thứ hai.
+none		Thời tiết đẹp.
+none		Anh Nam nói ngân sách năm sau giảm 10%
+none		Cuộc họp hôm nay khá căng
+none		Doanh thu tháng 11 đạt 320 triệu
+none		Chị Hoa đã ký hợp đồng hôm qua
+none		Team chưa thống nhất được màu chủ đạo
+none		Sản phẩm bán chạy nhất là áo khoác
+none		Bên vận chuyển báo hàng về trễ hai ngày
+none		Mọi người đồng ý với phương án B
+none		Giá thuê mặt bằng ở quận 1 cao quá
+none		Phòng họp tầng 3 đang sửa
+none		Mình thấy buổi demo ổn
+none		Khách hỏi về chính sách bảo hành
+none		The client liked the second draft
+none		Meeting went well
+none		Sales are up 12% this month
+none		Tối qua ngủ không ngon
+none		Sếp rất hài lòng với kết quả quý này
+none		Có 3 ứng viên phù hợp
+create_task		[T:Gửi báo giá cho Minh Long] [W:trước thứ 6]
+create_task	r=monthly	Mỗi tháng [T:đóng tiền server]
+create_task	m	[T:Gọi lại cho chị Lan] [W:chiều mai 3h], nhắc [B:trước 15 phút].
+create_task		[T:kiểm tra hợp đồng]
+create_task		[T:Chốt màu chủ đạo với team]
+create_task		Cần [T:tuyển thêm 2 bạn thiết kế]
+create_task		[T:Đặt lại phòng họp tầng 5] [W:sáng thứ hai]
+create_task		[T:Soạn lại chính sách bảo hành]
+create_task		[T:Send the revised quote] [W:by Friday]
+create_task		[T:Đăng bài tuyển dụng]
+create_task		[T:Hỏi kế toán về hoá đơn tháng 11]
+create_task		[W:Thứ 4] [T:họp lại với bên vận chuyển]

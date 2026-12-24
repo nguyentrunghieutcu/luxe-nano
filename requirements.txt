@@ -1,0 +1,5 @@
+torch
+sentencepiece
+onnx
+onnxruntime
+numpy

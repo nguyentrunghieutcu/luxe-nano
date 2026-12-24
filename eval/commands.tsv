@@ -1,0 +1,140 @@
+# intent	flags	text with spans: T title, W when, K existing task, C content, S step, B remind-before, D duration
+create_task		[W:mai] [T:đi khám răng] [W:8h sáng] nha
+create_task		[W:chiều thứ 5] [T:họp với bên thiết kế]
+create_task	m	nhớ nhắc anh [W:3h chiều nay] [T:gọi lại cho chị Lan]
+create_task	m	[W:tối nay 8h] nhắc mình [T:uống thuốc]
+create_task		tạo giúp mình cái task [T:làm slide báo cáo quý 4]
+create_task		add thêm việc [T:sửa bug login] deadline [W:thứ sáu]
+create_task	p=high	gấp: [T:gửi hợp đồng cho Minh Long] [W:trước 5h chiều nay]
+create_task	p=high	[T:thanh toán tiền server] [W:hôm nay], cái này quan trọng lắm
+create_task	r=daily	mỗi ngày [T:đọc 10 trang sách]
+create_task	r=weekly	hàng tuần cứ [W:thứ 2 9h] là [T:gửi báo cáo tuần]
+create_task	r=monthly	[T:đóng tiền nhà] mỗi tháng [W:ngày 5/1]
+create_task	m	[T:họp khách hàng] [W:10h mai], báo mình [B:trước 15 phút]
+create_task	m	[W:7h tối mai] có [T:đá banh với công ty], nhắc [B:trước 1 tiếng] nhé
+create_task		mai mốt rảnh thì [T:dọn lại ổ cứng]
+create_task		cần [T:mua sữa cho con]
+create_task		phải [T:nộp thuế] [W:trước 20/1]
+create_task		[T:đổi bugi xe]
+create_task		[T:gia hạn tên miền luxe]
+create_task		[T:Review PR của Tuấn]
+create_task		[W:ngày kia] [T:bay ra Hà Nội]
+create_task		[W:thứ 7 này] [T:về quê]
+create_task		lên lịch [T:phỏng vấn ứng viên frontend] [W:14h thứ tư]
+create_task		nho [T:mua qua sinh nhat cho me] [W:chu nhat]
+create_task	m	nhac toi [T:dong tien dien] [W:ngay mai 9h]
+create_task		them viec [T:goi ngan hang] [W:sang mai]
+create_task		[W:mai] [T:hop team] [W:luc 9h30]
+create_task		tao task [T:viet content facebook]
+create_task	m	nhắc e [T:lấy đồ giặt ủi] [W:lúc 6h tối]
+create_task		[W:9h mai] [T:ký hợp đồng ở văn phòng quận 1]
+create_task		bổ sung vào danh sách: [T:kiểm tra lại số liệu quảng cáo]
+create_task		note lại việc [T:trả sách thư viện] [W:thứ 3 tuần sau]
+create_task		thêm [T:tập gym] [W:6h sáng mai] và [T:mua trứng] [W:chiều mai]
+create_task		[W:mai] mình cần [T:gửi mail cho đối tác] với [T:chốt báo giá]
+create_task		việc [W:hôm nay]: [T:fix bug], [T:deploy], [T:viết changelog]
+create_task		[T:Test bản build trên Windows] [W:cuối tuần]
+create_task	p=low	khi nào rảnh [T:sắp xếp lại ảnh cũ], không gấp
+create_task	p=low	thêm task ưu tiên thấp [T:đổi avatar]
+create_task	p=high	ưu tiên cao [T:xử lý khiếu nại của khách]
+create_task	m	remind me to [T:call mom] [W:tomorrow 8am]
+create_task		add a task to [T:review the landing page] [W:on Friday]
+create_task		I need to [T:renew my passport] [W:next week]
+create_task	p=high	urgent: [T:fix the payment bug] [W:today]
+create_task	r=weekly	every week [T:water the plants]
+create_task		todo: [T:book flight to Da Nang]
+create_task		new task [T:prepare demo] [W:monday 2pm]
+create_task	m	ping me [W:at 5pm] to [T:submit the timesheet]
+create_task	m	đặt lịch [T:khám sức khoẻ] [W:28/12 lúc 8h], nhớ báo trước cho mình
+create_task		[W:15h30] [T:đón con]
+create_task		tí nữa [T:gọi cho shipper]
+create_task		sếp bảo [T:làm lại bảng lương] [W:trong hôm nay]
+set_reminder		nhắc mình cái task [K:báo cáo thuế] [W:lúc 4h chiều]
+set_reminder		đặt nhắc nhở cho việc [K:gọi khách] [W:9h sáng mai]
+set_reminder		hẹn giờ nhắc task [K:đóng tiền nhà] [W:tối mai 8h]
+set_reminder		set a reminder for the task [K:landing page] [W:tomorrow 9am]
+set_reminder		dat nhac cho task [K:hop team] [W:8h mai]
+set_reminder		việc [K:nộp hồ sơ] nhớ nhắc mình [W:thứ hai 10h]
+complete_task		xong [K:báo cáo tuần] rồi
+complete_task		mình làm xong [K:slide] rồi nhé
+complete_task		đánh dấu [K:gửi mail khách hàng] là hoàn thành
+complete_task		tick [K:mua sữa] giúp mình
+complete_task		đã [K:gọi cho mẹ]
+complete_task		[K:sửa bug login] done
+complete_task		vừa [K:nộp thuế] xong
+complete_task		hoàn tất task [K:thiết kế logo]
+complete_task		xong roi [K:hop team]
+complete_task		mark [K:landing page] as done
+complete_task		I finished [K:the report]
+complete_task		check off [K:groceries]
+update_task		dời [K:họp team] sang [W:thứ sáu 3h chiều]
+update_task		chuyển deadline [K:báo cáo] qua [W:tuần sau]
+update_task		lùi [K:lịch khám răng] lại [W:thứ 7]
+update_task		hoãn [K:gọi khách] tới [W:mai]
+update_task	p=high	đổi [K:sửa server] thành ưu tiên cao
+update_task	p=low	cho [K:dọn máy] xuống ưu tiên thấp đi
+update_task	s=in_progress	mình đang làm [K:viết content]
+update_task	s=in_progress	chuyển [K:thiết kế banner] sang đang làm
+update_task	s=todo	mở lại task [K:kiểm thử]
+update_task		doi lich [K:hop khach hang] sang [W:10h mai]
+update_task		move [K:the demo] to [W:monday]
+update_task	p=high	make [K:payment bug] high priority
+update_task		push [K:interview] to [W:next week]
+update_task		[K:nộp hồ sơ] đổi sang [W:15/1] nhé
+update_task	p=high	task [K:hợp đồng] gấp rồi, nâng ưu tiên lên
+start_focus		tập trung [D:25 phút]
+start_focus		bật focus [D:45p]
+start_focus		cho mình [D:1 tiếng] tập trung làm [K:báo cáo]
+start_focus		focus [D:50 phút] vào [K:viết code]
+start_focus		bắt đầu pomodoro
+start_focus		giờ mình muốn tập trung làm [K:slide]
+start_focus		bat dau tap trung [D:30 phut]
+start_focus		start a [D:25 min] focus session
+start_focus		focus on [K:landing page] for [D:an hour]
+start_focus		hẹn giờ [D:20 phút] làm [K:kế hoạch tháng 1]
+start_focus		vô mode tập trung [D:90 phút] đi
+break_down		chia nhỏ việc [K:ra mắt sản phẩm]
+break_down		tách task [K:làm website] thành các bước
+break_down		[K:chuẩn bị sự kiện] gồm những bước nào, chia giúp mình
+break_down		break down [K:launch the app] into steps
+break_down		chia nho task [K:viet bao cao]
+break_down		thêm các bước cho task [K:đi du lịch]: [S:đặt vé], [S:đặt khách sạn], [S:xếp đồ]
+break_down		việc [K:bản tin] có các bước [S:viết nháp], [S:nhờ duyệt] và [S:đăng bài]
+add_note		ghi chú: [C:mật khẩu wifi phòng họp là 12345678]
+add_note		note lại giúp mình [C:khách thích màu xanh]
+add_note		lưu ý tưởng: [C:làm widget đếm ngược tới Tết]
+add_note		ghi lại là [C:chị Hoa đổi số mới 0908123456]
+add_note		tạo ghi chú [C:công thức pha cà phê 18g 36ml 28 giây]
+add_note		ghi chu [C:ma don hang 8812]
+add_note		take a note: [C:the client prefers email]
+add_note		jot down [C:ideas for the new logo]
+add_note		viết vào note [C:size áo của ba là L]
+add_mantra		thêm mantra [C:Chậm mà chắc]
+add_mantra		lưu câu thần chú [C:Mỗi ngày tốt hơn một chút]
+add_mantra		add mantra [C:I am enough]
+add_mantra		cho câu này làm mantra: [C:Bình tĩnh mà sống]
+add_quote		thêm trích dẫn [C:Stay hungry, stay foolish - Steve Jobs]
+add_quote		lưu câu nói hay: [C:Đi một ngày đàng học một sàng khôn]
+add_quote		save this quote: [C:Less is more — Mies van der Rohe]
+none		hôm nay thời tiết thế nào
+none		bạn là ai
+none		mình có bao nhiêu việc chưa xong?
+none		hôm nay nên làm gì trước
+none		viết giúp mình email xin nghỉ phép
+none		dịch câu này sang tiếng Anh: tôi yêu Việt Nam
+none		cách tập trung hiệu quả là gì?
+none		cảm ơn nha
+none		hello
+none		tóm tắt các task của mình
+none		tại sao mình hay trì hoãn vậy
+none		chán quá
+none		giải thích phương pháp pomodoro
+none		what should I do today?
+none		thanks!
+none		how do I stay focused?
+none		mai là thứ mấy
+none		kể chuyện cười đi
+none		1 usd bằng bao nhiêu tiền việt
+none		ok
+none		họp team có cần chuẩn bị gì không?
+none		task nào đang trễ hạn

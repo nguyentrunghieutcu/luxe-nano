@@ -1,0 +1,17 @@
+"""Packs the training code into one Colab notebook, so it runs without access to this repository."""
+import base64, io, json, zipfile
+buf = io.BytesIO()
+with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    for f in ["data/generate.py", "data/words.txt", "train/prepare_base.py", "train/vocab.py", "train/common.py", "train/train.py", "eval/commands.tsv", "eval/blind.tsv", "eval/notes.tsv"]: z.write(f)
+blob = base64.b64encode(buf.getvalue()).decode()
+code = lambda s: {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s}
+text = lambda s: {"cell_type": "markdown", "metadata": {}, "source": s}
+cells = [
+    text("# Luxe Nano: huấn luyện trên Colab\n\nChọn **Runtime > Change runtime type > T4 GPU**, rồi **Runtime > Run all**. Khoảng 30 phút. Kết quả là `luxe-nano.zip`, tự tải về ở ô cuối."),
+    code(f"import base64, io, os, zipfile\nos.makedirs('/content/luxe-nano/build', exist_ok=True); os.chdir('/content/luxe-nano')\nzipfile.ZipFile(io.BytesIO(base64.b64decode('{blob}'))).extractall('.')\nimport torch; print(torch.__version__, torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'KHÔNG CÓ GPU: đổi runtime sang T4')"),
+    code("!pip -q install sentencepiece\n!python train/prepare_base.py\n!python data/generate.py build/train.jsonl 1200000 1\n!python train/vocab.py build/train.jsonl data/words.txt"),
+    code("# 1. Model thầy: đủ 12 tầng\n!python -u train/train.py build/train.jsonl 9000 12 256 build/teacher.pt"),
+    code("# 2. Model nhỏ học từ thầy\n!python -u train/train.py build/train.jsonl 14000 6 256 build/nano-6.pt build/teacher.pt\n!python -u train/train.py build/train.jsonl 14000 4 256 build/nano-4.pt build/teacher.pt"),
+    code("import zipfile\nwith zipfile.ZipFile('luxe-nano.zip', 'w', zipfile.ZIP_DEFLATED) as z:\n    for f in ['build/nano-6.pt', 'build/nano-4.pt', 'build/vocab.json']: z.write(f)\nfrom google.colab import files; files.download('luxe-nano.zip')"),
+]
+json.dump({"nbformat": 4, "nbformat_minor": 5, "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"}, "kernelspec": {"name": "python3", "display_name": "Python 3"}}, "cells": [{**c, "id": f"c{i}"} for i, c in enumerate(cells)]}, open("train/luxe_nano_colab.ipynb", "w"), ensure_ascii=False, indent=1)

@@ -1,0 +1,11 @@
+{
+  "name": "luxe-nano",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A tiny on-device command model for Chrome extensions, in Vietnamese and English",
+  "type": "module",
+  "exports": "./web/luxe-nano.js",
+  "files": ["web/luxe-nano.js", "model"],
+  "scripts": { "test": "node web/test.mjs model" },
+  "peerDependencies": { "onnxruntime-web": ">=1.30" }
+}

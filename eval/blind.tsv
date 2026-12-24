@@ -1,0 +1,79 @@
+# Held out: scored, never used to tune templates.
+create_task		[W:sáng thứ 4] [T:đưa mèo đi thú y]
+create_task		[T:làm lại thẻ ngân hàng] [W:trong tuần này]
+create_task	m	nhắc anh [T:mang laptop đi sửa] [W:chiều nay]
+create_task	m	[W:5 rưỡi chiều] nhắc em [T:tắt bếp]
+create_task		tạo task [T:viết kịch bản video tập 12]
+create_task		thêm việc [T:kiểm kê kho] [W:28/12]
+create_task	p=high	việc gấp nè: [T:khôi phục dữ liệu khách hàng]
+create_task	p=high	[T:nộp hồ sơ thầu] [W:trước 17h hôm nay], cực kỳ quan trọng
+create_task	r=daily	[T:uống 2 lít nước] mỗi ngày
+create_task	r=weekly	mỗi tuần [T:tổng vệ sinh nhà]
+create_task	r=monthly	hàng tháng [T:chốt công cho nhân viên]
+create_task	m	[W:14h30 mai] [T:gặp nhà đầu tư], nhắc [B:trước 30 phút]
+create_task		[T:mua vé concert]
+create_task		tôi phải [T:học bài kiểm tra toán] [W:tối nay]
+create_task		[T:trả nợ cho Khoa] [W:thứ 6]
+create_task		dat lich [T:cat toc] [W:chieu mai]
+create_task	m	nhac minh [T:nop bai tap] [W:toi nay]
+create_task		thêm [T:gọi cho bảo hành] và [T:đổi pass email]
+create_task		[W:chủ nhật] [T:nấu bún bò], [T:giặt rèm]
+create_task	p=low	[T:tìm hiểu về blockchain], không gấp đâu
+create_task		[T:Chốt thiết kế bao bì] với xưởng
+create_task		add [T:renew gym membership] [W:next Friday]
+create_task	m	remind me to [T:take out the trash] [W:tonight]
+create_task		[T:order printer paper]
+create_task	p=high	[T:reply to the lawyer] [W:today], super important
+create_task		[W:10h sáng mùng 5] [T:đi chúc Tết nhà ngoại]
+create_task		đừng quên [T:tắt điều hoà ở văn phòng]
+create_task		lịch [T:tiêm phòng cho bé] [W:20/1 lúc 9h]
+set_reminder		nhắc mình task [K:gửi báo giá] [W:lúc 11h]
+set_reminder		đặt nhắc cho việc [K:tưới cây] [W:6h chiều]
+set_reminder		remind me about the task [K:tax filing] [W:on Monday]
+complete_task		mình vừa [K:đóng học phí] xong
+complete_task		xong vụ [K:hợp đồng Vinamilk]
+complete_task		[K:dọn kho] xong rồi nha
+complete_task		đánh dấu hoàn thành [K:đăng bài fanpage]
+complete_task		da xong [K:bao cao thang]
+complete_task		done with [K:the newsletter]
+complete_task		tick giúp mình [K:đặt phòng họp]
+update_task		dời [K:phỏng vấn] qua [W:chiều thứ 5]
+update_task		đổi lịch [K:khám mắt] sang [W:tuần sau]
+update_task		[K:báo giá] lùi tới [W:thứ hai] nhé
+update_task	p=high	nâng [K:sửa trang chủ] lên ưu tiên cao
+update_task	p=low	[K:đổi avatar] để ưu tiên thấp thôi
+update_task	s=in_progress	đang làm [K:biên bản họp]
+update_task	s=todo	mở lại việc [K:kiểm tra kho]
+update_task		reschedule [K:the interview] to [W:Thursday 2pm]
+update_task		hoan [K:hop phu huynh] den [W:thu 7]
+start_focus		focus [D:40 phút] nào
+start_focus		tập trung làm [K:luận văn] [D:2 tiếng]
+start_focus		bắt đầu [D:25 phút] cho [K:email marketing]
+start_focus		bật chế độ tập trung
+start_focus		deep work for [D:90 minutes]
+start_focus		pomodoro [K:học tiếng Nhật]
+break_down		chia nhỏ giúp mình việc [K:chuyển nhà]
+break_down		tách [K:làm khoá học online] ra các bước nhỏ
+break_down		thêm bước cho [K:tổ chức sinh nhật]: [S:đặt bánh], [S:mời bạn], [S:trang trí]
+break_down		split [K:the redesign] into steps
+add_note		ghi chú: [C:tủ đồ số 14 mã 0927]
+add_note		note: [C:bé dị ứng tôm]
+add_note		ghi lại giúp anh [C:giá gạch 185k một mét vuông]
+add_note		lưu ghi chú [C:gặp anh Phúc ở cà phê Trung Nguyên, bàn góc trái]
+add_note		note this down: [C:parking spot B2 17]
+add_mantra		thêm mantra: [C:Đi chậm cũng được, miễn đừng dừng]
+add_mantra		save mantra [C:Breathe and begin]
+add_quote		thêm câu nói: [C:Còn thở là còn gỡ]
+add_quote		quote: [C:Be yourself; everyone else is already taken - Oscar Wilde]
+none		hôm nay ăn gì
+none		mấy giờ họp vậy
+none		bạn biết nói tiếng Việt không
+none		cho mình xin công thức nấu cà ri
+none		tuần này mình làm được bao nhiêu việc rồi
+none		viết lời chúc sinh nhật cho sếp
+none		vì sao trời xanh
+none		mình thấy hơi stress
+none		can you speak Vietnamese?
+none		which tasks are due this week?
+none		giúp mình lên kế hoạch học IELTS trong 3 tháng
+none		oke cảm ơn
