@@ -1,9 +1,10 @@
 :root {
   color-scheme: light dark;
-  --bg: #fff;
+  --bg: #fafafa;
   --ink: #1d1a39;
   --muted: #55527a;
-  --field: #f4f2ff;
+  --field: #fff;
+  --line: #e2e0ec;
   --violet: #7c5cff;
   --T: #d9cfff;
   --W: #ffe680;
@@ -19,6 +20,7 @@
     --ink: #efedff;
     --muted: #b9b6d6;
     --field: #201d40;
+    --line: #3a3766;
     --T: #4a3796;
     --W: #665300;
     --K: #0e5f57;
@@ -32,53 +34,48 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
-  max-width: calc(860px + 2.5rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  margin: 0 auto;
-  padding: 1rem 1.25rem 3rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
   background: var(--bg);
   color: var(--ink);
   font: 400 1rem/1.6 "Be Vietnam Pro", system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
-h1 { margin: 2.5rem 0 0.5rem; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.3; font-weight: 600; }
-h2 { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; }
-section, details { margin-top: 2.5rem; }
-.muted, .status, footer { color: var(--muted); font-size: 0.875rem; }
-
-header, nav, .brand, .langs, .status, .install, footer p {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-header { justify-content: space-between; }
-nav, footer p { column-gap: 1.25rem; }
-.brand { margin: 0; font-weight: 600; }
-
+p { margin: 0; }
 a { color: inherit; text-underline-offset: 0.2em; }
-header a, footer a, #report { display: inline-flex; align-items: center; min-height: 40px; min-width: 40px; }
-button, summary { min-height: 40px; font: inherit; color: inherit; cursor: pointer; }
-summary { padding-block: 0.4rem; }
-button { padding: 0.25rem 0.875rem; border: 1px solid var(--muted); border-radius: 12px; background: none; }
-.langs { margin-left: -0.25rem; }
-.langs button { border: 0; padding-inline: 0.25rem; color: var(--muted); }
-.langs button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+button { min-height: 40px; min-width: 40px; padding: 0 0.25rem; border: 0; border-radius: 12px; background: none; font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
 
+nav, .langs { display: flex; align-items: center; }
+nav { justify-content: flex-end; gap: 0.75rem; font-size: 0.875rem; }
+.langs, footer, .under { color: var(--muted); }
+.langs button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+/* The link is 40px tall for touch, the pill drawn inside it is smaller. */
+.github { display: inline-flex; align-items: center; min-height: 40px; border-radius: 999px; text-decoration: none; }
+.github span { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; }
+.github:hover span { border-color: var(--muted); }
+
+main { width: 100%; max-width: 720px; margin: 0 auto; padding-top: max(1rem, calc(24vh - 4rem)); }
+.composer { position: relative; }
+
 /* The mirror sizes the box; the textarea lies on top of it in the same grid cell. */
-.field { display: grid; margin-top: 1.5rem; border-radius: 24px; background: var(--field); }
-.field:focus-within { outline: 3px solid var(--violet); outline-offset: 2px; }
+.field { display: grid; border: 1px solid var(--line); border-radius: 32px; background: var(--field); }
+.field:focus-within { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet); outline: 2px solid transparent; }
 .mirror, textarea {
   grid-area: 1 / 1;
   width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 0.75rem 1.25rem 1.5rem;
+  padding: 0.75rem 1.5rem 1.25rem;
   border: 0;
   font-family: inherit;
-  font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
   font-weight: 400;
   line-height: 2.1;
   letter-spacing: normal;
@@ -90,6 +87,8 @@ button { padding: 0.25rem 0.875rem; border: 1px solid var(--muted); border-radiu
 }
 .mirror { color: transparent; user-select: none; }
 textarea { position: relative; min-height: 0; overflow: hidden; resize: none; outline: 0; background: transparent; color: var(--ink); }
+/* One line, so the rotating examples never change the height of the field. */
+textarea::placeholder { color: var(--muted); opacity: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Nothing on a mark may change the width of its text, or the two layers drift apart. */
 mark {
@@ -125,26 +124,57 @@ mark.new { animation: sweep 180ms ease-out; }
 .D { --c: var(--D); }
 .C { --c: var(--C); }
 
-.status { min-height: 3rem; }
-.status p { margin: 0; }
-#result { margin-top: 0; }
-#result h2 { font-size: 1.5rem; }
-#note { margin: 0; }
-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.5rem 1rem; margin: 0.75rem 0; }
-dt { justify-self: start; align-self: start; padding: 0 0.375rem; border-radius: 4px; background: var(--c); font-size: 0.875rem; line-height: 1.6rem; }
-dd { margin: 0; font-weight: 500; }
-ul { margin: 0; padding: 0; list-style: none; }
-#flags { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-weight: 500; }
+.under { display: flex; flex-direction: column; align-items: center; min-height: 6rem; margin-top: 1rem; font-size: 0.9375rem; text-align: center; }
+#keyline { display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
+kbd { display: inline-block; min-width: 1.75rem; border: 1px solid var(--muted); border-bottom-width: 2px; border-radius: 6px; font: inherit; line-height: 1.5rem; }
+#retry { padding: 0 0.875rem; border: 1px solid var(--muted); color: var(--ink); }
+#intent { color: var(--ink); font-weight: 600; }
+#time { display: inline-block; margin-left: 0.75rem; }
 
-.examples button { width: 100%; padding: 0.375rem 0; border: 0; border-radius: 4px; text-align: left; }
-.examples button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.menu {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  max-width: 560px;
+  max-height: 50vh;
+  margin: 0 auto;
+  padding: 0.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--field);
+  box-shadow: 0 12px 32px rgb(20 18 43 / 0.14);
+  animation: open 160ms ease-out;
+}
+@keyframes open { from { opacity: 0; translate: 0 -6px; } }
+.menu button { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; width: 100%; padding: 0.5rem 0.75rem; text-align: left; font-size: 0.9375rem; }
+.menu button span:first-child { font-weight: 600; }
+.menu button span:last-child { color: var(--muted); }
+.menu button:hover, .menu button:focus { background: var(--bg); }
+.menu button:focus-visible { outline-offset: -3px; }
 
-pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; }
-pre { white-space: pre-wrap; }
-footer { margin-top: 3rem; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; min-height: 40px; margin-top: auto; padding-top: 1rem; font-size: 0.875rem; }
+.feedback { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: 0.75rem; margin-left: auto; }
+#report { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+@media (max-width: 560px) {
+  main { padding-top: max(1rem, calc(14vh - 4rem)); }
+  .menu button { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .feedback { flex-direction: column; align-items: flex-end; text-align: right; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  mark.new { animation: none; }
+  mark.new, .menu { animation: none; }
+}
+
+/* The field around it shows the focus. */
+#input:focus-visible { outline: none; }
+
+/* Small text needs relatively more room for the labels between two lines. */
+@media (max-width: 600px) {
+  .mirror, textarea { line-height: 2.5; }
 }

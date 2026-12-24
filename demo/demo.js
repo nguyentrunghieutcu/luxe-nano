@@ -2,8 +2,12 @@ const TEXT = {
   vi: {
     title: "Luxe Nano: gõ một câu lệnh, xem model hiểu gì",
     heading: "Gõ một câu lệnh, xem model hiểu gì",
-    lead: "Model 17 MB chạy ngay trong trình duyệt của bạn. Câu bạn gõ không được gửi đi đâu.",
     field: "Câu lệnh",
+    hint: "Gõ một câu lệnh, model tô màu những chữ nó hiểu.",
+    keyBefore: "Bấm",
+    keyAfter: "để xem câu mẫu.",
+    examplesMenu: "Câu mẫu",
+    footer: "Luxe Nano, 17 MB, chạy trên máy bạn",
     loading: "Đang tải model",
     failed: "Không tải hoặc chạy được model. Kiểm tra mạng rồi thử lại.",
     retry: "Thử lại",
@@ -11,12 +15,6 @@ const TEXT = {
     notCommand: "Không phải lệnh",
     notCommandNote: "Model này chỉ hiểu lệnh, không trò chuyện hay trả lời câu hỏi.",
     time: (ms) => `${ms} ms trên máy bạn`,
-    examples: "Câu ví dụ",
-    raw: "Kết quả thô (JSON)",
-    copy: "Sao chép",
-    copied: "Đã chép",
-    wrongTitle: "Model này có thể sai",
-    wrongText: "Model đúng hoàn toàn 88,5% trên 78 câu thi kín do dự án tự viết. Điểm tin cậy vẫn có thể cao khi hiểu sai, nên hãy để người dùng xác nhận trước khi thay đổi dữ liệu.",
     report: "Báo câu hiểu sai",
     reportNote: "Câu này sẽ hiện công khai trên GitHub khi bạn gửi.",
     issueTitle: "Hiểu sai",
@@ -41,8 +39,12 @@ const TEXT = {
   en: {
     title: "Luxe Nano: type a command and see what the model understands",
     heading: "Type a command and see what the model understands",
-    lead: "A 17 MB model running in your browser. What you type is not sent anywhere.",
     field: "Command",
+    hint: "Type a command and the model marks the words it understands.",
+    keyBefore: "Press",
+    keyAfter: "to see examples.",
+    examplesMenu: "Examples",
+    footer: "Luxe Nano, 17 MB, runs on your device",
     loading: "Loading the model",
     failed: "The model could not be loaded or run. Check your connection and try again.",
     retry: "Try again",
@@ -50,12 +52,6 @@ const TEXT = {
     notCommand: "Not a command",
     notCommandNote: "This model only understands commands. It does not chat or answer questions.",
     time: (ms) => `${ms} ms on your device`,
-    examples: "Examples",
-    raw: "Raw result (JSON)",
-    copy: "Copy",
-    copied: "Copied",
-    wrongTitle: "This model can be wrong",
-    wrongText: "The model is exactly right on 88.5% of 78 blind test sentences written by the project. Its confidence can stay high when it is wrong, so let people confirm before any data changes.",
     report: "Report a wrong reading",
     reportNote: "This sentence will be public on GitHub once you submit it.",
     issueTitle: "Wrong reading",
@@ -80,21 +76,25 @@ const TEXT = {
 };
 
 const EXAMPLES = [
-  "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng",
-  "mai đi khám răng, chiều thứ 6 nộp thuế",
-  "doi hop team sang thu 5",
-  "xong mua sữa rồi nha",
-  "cho mình nửa tiếng tập trung làm báo cáo thuế",
-  "tách việc họp team thành đặt phòng, gửi lịch, soạn nội dung",
-  "note lại giúp mình khách thích màu xanh, size 42",
-  "thêm mantra Chậm mà chắc",
-  "call the bank tomorrow 2pm, remind me 30 minutes before",
-  "tại sao trời xanh",
+  ["create_task", "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng"],
+  ["create_task", "mai đi khám răng, chiều thứ 6 nộp thuế"],
+  ["set_reminder", "nhắc việc báo cáo thuế lúc 3h chiều mai"],
+  ["update_task", "doi hop team sang thu 5"],
+  ["complete_task", "xong mua sữa rồi nha"],
+  ["start_focus", "cho mình nửa tiếng tập trung làm báo cáo thuế"],
+  ["break_down", "tách việc họp team thành đặt phòng, gửi lịch, soạn nội dung"],
+  ["add_note", "note lại giúp mình khách thích màu xanh, size 42"],
+  ["add_mantra", "thêm mantra Chậm mà chắc"],
+  ["add_quote", "lưu quote Có công mài sắt có ngày nên kim"],
+  ["create_task", "call the bank tomorrow 2pm, remind me 30 minutes before"],
+  ["none", "tại sao trời xanh"],
 ];
 
 const $ = (id) => document.getElementById(id);
 const input = $("input");
 const mirror = $("mirror");
+const menu = $("menu");
+const key = $("key");
 const element = (tag, text, className = "") => {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -121,6 +121,7 @@ let last = null; // { text, result, ms } of the newest answer
 let marked = new Set();
 let debounce;
 let announceTimer;
+let example = 0; // the one shown as the placeholder
 
 // Offsets from the model are into the NFC form of the text.
 const sentence = () => input.value.normalize("NFC");
@@ -157,11 +158,19 @@ const placeTags = () => {
   }
 };
 
+const hasText = () => input.value.trim() !== "";
+const nameOf = (intent) => (intent === "none" ? t.notCommand : t.intents[intent]);
+
+// Hint, progress, failure and the answer share the space under the field.
 const drawStatus = () => {
   const loading = percent === null ? t.loading : `${t.loading}, ${percent}%`;
   const message = failure ? `${t.failed} (${failure})` : !ready ? loading : last?.result.truncated ? t.truncated : "";
   if ($("status").textContent !== message) $("status").textContent = message;
   $("retry").hidden = !failure;
+  $("hint").hidden = Boolean(hasText() || failure || !ready);
+  $("keyline").hidden = Boolean(hasText() || failure);
+  $("line").hidden = Boolean(!last || failure);
+  $("note").hidden = Boolean(!last || failure);
 };
 
 // Several tasks in one command read better as title and time pairs.
@@ -179,7 +188,7 @@ const drawResult = () => {
     query.set("body", t.issueBody(last.text, last.result.intent));
   }
   $("report").href = `https://github.com/nguyentrunghieutcu/luxe-nano/issues/new?${query}`;
-  $("result").hidden = $("raw").hidden = !last;
+  $("feedback").hidden = !last;
   if (!last) {
     clearTimeout(announceTimer);
     $("announce").textContent = "";
@@ -187,20 +196,16 @@ const drawResult = () => {
   }
 
   const { result, ms } = last;
-  const none = result.intent === "none";
-  $("intent").textContent = none ? t.notCommand : t.intents[result.intent];
-  $("note").textContent = none ? t.notCommandNote : "";
-  const rows = ordered(result.spans);
-  $("found").replaceChildren(...rows.flatMap((s) => [element("dt", t.labels[s.label], s.label), element("dd", s.text)]));
   const flags = [result.remind && t.remind, t.repeat[result.repeat], t.priority[result.priority], t.status[result.status]].filter(Boolean);
-  $("flags").replaceChildren(...flags.map((flag) => element("li", flag)));
+  $("intent").textContent = nameOf(result.intent);
+  $("flags").textContent = flags.map((flag) => `, ${flag.toLocaleLowerCase(lang)}`).join("");
   $("time").textContent = t.time(ms.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
-  $("json").textContent = JSON.stringify(result, null, 2);
+  $("note").textContent = result.intent === "none" ? t.notCommandNote : "";
 
   clearTimeout(announceTimer);
   announceTimer = setTimeout(() => {
-    const parts = [$("intent").textContent, $("note").textContent, ...rows.map((s) => `${t.labels[s.label]}: ${s.text}`), ...flags];
-    $("announce").textContent = parts.filter(Boolean).join(". ");
+    const spans = ordered(result.spans).map((s) => `${t.labels[s.label]}: ${s.text}`);
+    $("announce").textContent = [nameOf(result.intent), $("note").textContent, ...spans, ...flags].filter(Boolean).join(". ");
   }, 500);
 };
 
@@ -259,7 +264,9 @@ const changed = (delay) => {
   id++; // an answer still in flight is for an older sentence
   drawMarks();
   clearTimeout(debounce);
-  debounce = setTimeout(send, delay);
+  if (hasText()) debounce = setTimeout(send, delay);
+  else send(); // the hint returns at once
+  drawStatus();
 };
 
 const setLang = (next) => {
@@ -268,6 +275,9 @@ const setLang = (next) => {
   document.documentElement.lang = lang;
   document.title = t.title;
   input.setAttribute("aria-label", t.field);
+  menu.setAttribute("aria-label", t.examplesMenu);
+  key.setAttribute("aria-label", `${t.examplesMenu} (/)`);
+  menu.querySelectorAll("button").forEach((item, i) => (item.firstChild.textContent = nameOf(EXAMPLES[i][0])));
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = t[node.dataset.t];
   for (const button of document.querySelectorAll("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === lang);
   drawMarks();
@@ -286,7 +296,64 @@ for (const button of document.querySelectorAll("[data-lang]")) {
   });
 }
 
-input.addEventListener("input", () => {
+const openMenu = () => {
+  menu.hidden = false;
+  key.setAttribute("aria-expanded", "true");
+  menu.scrollTop = 0;
+  menu.querySelector("button").focus({ preventScroll: true });
+};
+const closeMenu = (refocus = true) => {
+  menu.hidden = true;
+  key.setAttribute("aria-expanded", "false");
+  if (refocus) input.focus();
+};
+
+menu.append(
+  ...EXAMPLES.map(([, text]) => {
+    const item = element("button", "");
+    item.type = "button";
+    item.tabIndex = -1;
+    item.setAttribute("role", "menuitem");
+    item.append(element("span", ""), element("span", text));
+    item.addEventListener("click", () => {
+      input.value = text;
+      closeMenu();
+      changed(0);
+    });
+    return item;
+  }),
+);
+
+menu.addEventListener("keydown", (event) => {
+  const items = [...menu.children];
+  const at = items.indexOf(document.activeElement);
+  const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[event.key];
+  if (to !== undefined) {
+    event.preventDefault();
+    items[(to + items.length) % items.length].focus();
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    closeMenu();
+  } else if (event.key === "Tab") {
+    closeMenu(); // Tab then moves on from the field
+  }
+});
+key.addEventListener("click", () => (menu.hidden ? openMenu() : closeMenu()));
+document.addEventListener("pointerdown", (event) => {
+  if (!menu.hidden && !menu.contains(event.target) && !key.contains(event.target)) closeMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || input.value || !menu.hidden) return;
+  event.preventDefault();
+  openMenu();
+});
+
+input.addEventListener("input", (event) => {
+  // Touch keyboards often give no usable keydown, so a lone "/" is also caught here.
+  if (event.data === "/" && input.value === "/") {
+    input.value = "";
+    openMenu();
+  }
   // Pasted line breaks; assigning only then leaves the caret and the IME alone otherwise.
   if (/[\r\n]/.test(input.value)) input.value = input.value.replace(/[\r\n]+/g, " ");
   changed(60);
@@ -295,38 +362,20 @@ input.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.isComposing) event.preventDefault();
 });
 
-$("examples").append(
-  ...EXAMPLES.map((example) => {
-    const button = element("button", example);
-    button.type = "button";
-    button.addEventListener("click", () => {
-      input.value = example;
-      changed(0);
-      $("field").scrollIntoView({ block: "nearest" });
-    });
-    const item = document.createElement("li");
-    item.append(button);
-    return item;
-  }),
-);
-
-for (const [button, source] of [["copy-json", "json"], ["copy-command", "command"]]) {
-  $(button).addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText($(source).textContent);
-    } catch {
-      getSelection().selectAllChildren($(source)); // no clipboard access: leave it ready to copy by hand
-      return;
-    }
-    $(button).textContent = t.copied;
-    setTimeout(() => ($(button).textContent = t.copy), 1500);
-  });
-}
+const showExample = (index) => {
+  example = index % EXAMPLES.length;
+  input.placeholder = EXAMPLES[example][1];
+};
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+setInterval(() => {
+  if (!input.value && !still.matches) showExample(example + 1);
+}, 4000);
 
 $("retry").addEventListener("click", startWorker);
 new ResizeObserver(placeTags).observe(mirror);
 document.fonts.ready.then(placeTags);
 
-input.value = EXAMPLES[lang === "vi" ? 0 : 8];
+showExample(lang === "vi" ? 0 : 8);
 setLang(lang);
 startWorker();
+if (matchMedia("(hover: hover)").matches) input.focus();
