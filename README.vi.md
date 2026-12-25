@@ -4,7 +4,7 @@
 
 **Model 18 MB, biến câu lệnh ngắn tiếng Việt và tiếng Anh thành hành động có cấu trúc, chạy ngay trong trình duyệt.**
 
-**[Dùng thử ngay trong trình duyệt](https://nguyentrunghieutcu.github.io/luxe-nano/)** hoặc đọc bản [English](README.md).
+**[Dùng thử ngay trong trình duyệt](https://nguyentrunghieutcu.github.io/luxe-nano/)**, tải model trên [Hugging Face](https://huggingface.co/hieuhoccode/luxe-nano) hoặc đọc bản [English](README.md).
 
 ```text
 "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng"

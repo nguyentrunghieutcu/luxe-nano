@@ -7,7 +7,7 @@
 
 **An 18 MB model that turns short Vietnamese and English commands into structured actions, inside the browser.**
 
-**[Try it in your browser](https://nguyentrunghieutcu.github.io/luxe-nano/)** or read this in [Tiếng Việt](README.vi.md).
+**[Try it in your browser](https://nguyentrunghieutcu.github.io/luxe-nano/)**, get the model on [Hugging Face](https://huggingface.co/hieuhoccode/luxe-nano), or read this in [Tiếng Việt](README.vi.md).
 
 ```text
 "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng"
