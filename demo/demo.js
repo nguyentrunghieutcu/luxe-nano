@@ -70,33 +70,32 @@ const TEXT = {
 };
 
 const COMMANDS = [
-  { intent: "create_task", vi: "Tạo việc", en: "New task", example: "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng" },
-  { intent: "set_reminder", vi: "Đặt nhắc", en: "Reminder", example: "nhắc việc báo cáo thuế lúc 3h chiều mai" },
-  { intent: "update_task", vi: "Sửa việc", en: "Edit task", example: "doi hop team sang thu 5" },
-  { intent: "complete_task", vi: "Xong việc", en: "Mark done", example: "xong mua sữa rồi nha" },
-  { intent: "delete_task", vi: "Xoá việc", en: "Delete task", example: "bỏ việc mua sữa giúp mình" },
-  { intent: "list_tasks", vi: "Xem việc", en: "List tasks", example: "chiều nay mình có việc gì" },
-  { intent: "break_down", vi: "Chia bước", en: "Add steps", example: "tách việc họp team thành đặt phòng, gửi lịch, soạn nội dung" },
-  { intent: "start_focus", vi: "Tập trung", en: "Focus", example: "cho mình nửa tiếng tập trung làm báo cáo thuế" },
-  { intent: "pause_focus", vi: "Tạm dừng", en: "Pause", example: "dừng đồng hồ một lát" },
-  { intent: "resume_focus", vi: "Tiếp tục", en: "Resume", example: "chạy tiếp phiên tập trung đi" },
-  { intent: "stop_focus", vi: "Kết thúc", en: "End focus", example: "kết thúc phiên tập trung" },
-  { intent: "set_timer", vi: "Hẹn giờ", en: "Timer", example: "hẹn giờ 10 phút luộc trứng" },
-  { intent: "add_note", vi: "Ghi chú", en: "Note", example: "note lại giúp mình khách thích màu xanh, size 42" },
-  { intent: "find_note", vi: "Tìm ghi chú", en: "Find note", example: "tìm ghi chú về hợp đồng Minh Long" },
-  { intent: "add_mantra", vi: "Mantra", en: "Mantra", example: "thêm mantra Chậm mà chắc" },
-  { intent: "add_quote", vi: "Trích dẫn", en: "Quote", example: "lưu quote Có công mài sắt có ngày nên kim" },
-  { intent: "open_site", vi: "Mở trang", en: "Open site", example: "mở youtube giúp mình" },
-  { intent: "search_web", vi: "Tìm web", en: "Web search", example: "tra google cách nấu phở bò" },
-  { intent: "play_music", vi: "Bật nhạc", en: "Play music", example: "bật nhạc lofi nhẹ nhàng" },
-  { intent: "stop_music", vi: "Tắt nhạc", en: "Stop music", example: "tắt nhạc đi" },
-  { intent: "get_weather", vi: "Thời tiết", en: "Weather", example: "cuối tuần Đà Lạt có mưa không" },
-  { intent: "change_background", vi: "Hình nền", en: "Background", example: "đổi hình nền sang biển" },
-  { intent: "set_theme", vi: "Sáng tối", en: "Theme", example: "bật chế độ tối" },
-  { intent: "small_talk", vi: "Xã giao", en: "Small talk", example: "cảm ơn nha" },
-  { intent: "none", vi: "Không phải lệnh", en: "Not a command", example: "tại sao trời xanh" },
+  { intent: "create_task", vi: "Tạo việc", en: "New task", example: { vi: "5 rưỡi chiều mai đón con, nhắc trước nửa tiếng", en: "call the bank tomorrow 2pm, remind me 30 minutes before" } },
+  { intent: "set_reminder", vi: "Đặt nhắc", en: "Reminder", example: { vi: "nhắc việc báo cáo thuế lúc 3h chiều mai", en: "remind me about the tax report at 3pm tomorrow" } },
+  { intent: "update_task", vi: "Sửa việc", en: "Edit task", example: { vi: "doi hop team sang thu 5", en: "move the team meeting to Thursday" } },
+  { intent: "complete_task", vi: "Xong việc", en: "Mark done", example: { vi: "xong mua sữa rồi nha", en: "I finished buying milk" } },
+  { intent: "delete_task", vi: "Xoá việc", en: "Delete task", example: { vi: "bỏ việc mua sữa giúp mình", en: "remove buy milk from my list" } },
+  { intent: "list_tasks", vi: "Xem việc", en: "List tasks", example: { vi: "chiều nay mình có việc gì", en: "what do I have this afternoon" } },
+  { intent: "break_down", vi: "Chia bước", en: "Add steps", example: { vi: "tách việc họp team thành đặt phòng, gửi lịch, soạn nội dung", en: "split team meeting into book a room, send invites, write the agenda" } },
+  { intent: "start_focus", vi: "Tập trung", en: "Focus", example: { vi: "cho mình nửa tiếng tập trung làm báo cáo thuế", en: "focus on the tax report for 30 minutes" } },
+  { intent: "pause_focus", vi: "Tạm dừng", en: "Pause", example: { vi: "dừng đồng hồ một lát", en: "pause the focus session" } },
+  { intent: "resume_focus", vi: "Tiếp tục", en: "Resume", example: { vi: "chạy tiếp phiên tập trung đi", en: "resume my focus session" } },
+  { intent: "stop_focus", vi: "Kết thúc", en: "End focus", example: { vi: "kết thúc phiên tập trung", en: "end the focus session" } },
+  { intent: "set_timer", vi: "Hẹn giờ", en: "Timer", example: { vi: "hẹn giờ 10 phút luộc trứng", en: "10 minute timer to boil eggs" } },
+  { intent: "add_note", vi: "Ghi chú", en: "Note", example: { vi: "note lại giúp mình khách thích màu xanh, size 42", en: "note that the client likes blue, size 42" } },
+  { intent: "find_note", vi: "Tìm ghi chú", en: "Find note", example: { vi: "tìm ghi chú về hợp đồng Minh Long", en: "find my note about the Acme contract" } },
+  { intent: "add_mantra", vi: "Mantra", en: "Mantra", example: { vi: "thêm mantra Chậm mà chắc", en: "add the mantra One thing at a time" } },
+  { intent: "add_quote", vi: "Trích dẫn", en: "Quote", example: { vi: "lưu quote Có công mài sắt có ngày nên kim", en: "save the quote Well begun is half done" } },
+  { intent: "open_site", vi: "Mở trang", en: "Open site", example: { vi: "mở youtube giúp mình", en: "open youtube for me" } },
+  { intent: "search_web", vi: "Tìm web", en: "Web search", example: { vi: "tra google cách nấu phở bò", en: "google how to make pasta" } },
+  { intent: "play_music", vi: "Bật nhạc", en: "Play music", example: { vi: "bật nhạc lofi nhẹ nhàng", en: "play some lofi music" } },
+  { intent: "stop_music", vi: "Tắt nhạc", en: "Stop music", example: { vi: "tắt nhạc đi", en: "stop the music" } },
+  { intent: "get_weather", vi: "Thời tiết", en: "Weather", example: { vi: "cuối tuần Đà Lạt có mưa không", en: "will it rain in Da Lat this weekend" } },
+  { intent: "change_background", vi: "Hình nền", en: "Background", example: { vi: "đổi hình nền sang biển", en: "change the background to the beach" } },
+  { intent: "set_theme", vi: "Sáng tối", en: "Theme", example: { vi: "bật chế độ tối", en: "turn on dark mode" } },
+  { intent: "small_talk", vi: "Xã giao", en: "Small talk", example: { vi: "cảm ơn nha", en: "thank you" } },
+  { intent: "none", vi: "Không phải lệnh", en: "Not a command", example: { vi: "tại sao trời xanh", en: "why is the sky blue" } },
 ];
-const ENGLISH_EXAMPLE = "call the bank tomorrow 2pm, remind me 30 minutes before";
 
 const $ = (id) => document.getElementById(id);
 const input = $("input");
@@ -134,7 +133,7 @@ let example = 0; // the one shown as the placeholder
 // What the model can do; replaced by the loaded vocabulary's list.
 let known = ["none", "create_task", "set_reminder", "update_task", "complete_task", "start_focus", "break_down", "add_note", "add_mantra", "add_quote"];
 const available = () => COMMANDS.filter((command) => known.includes(command.intent));
-const rotation = () => [...available().map((command) => command.example), ENGLISH_EXAMPLE];
+const rotation = () => available().map((command) => command.example[lang]);
 
 // Offsets from the model are into the NFC form of the text.
 const sentence = () => input.value.normalize("NFC");
@@ -302,6 +301,8 @@ $("play").addEventListener("click", () => {
 });
 
 const setLang = (next) => {
+  // An example in the field follows the language; the visitor's own words stay.
+  const shown = COMMANDS.find((command) => command.example[lang] === input.value);
   lang = next;
   t = TEXT[lang];
   document.documentElement.lang = lang;
@@ -316,6 +317,11 @@ const setLang = (next) => {
   drawResult();
   drawStatus();
   drawFilm();
+  showExample(example);
+  if (shown && input.value !== shown.example[lang]) {
+    input.value = shown.example[lang];
+    changed(0);
+  }
 };
 
 for (const button of document.querySelectorAll("[data-lang]")) {
@@ -350,13 +356,13 @@ function buildMenu() {
       item.type = "button";
       item.tabIndex = -1;
       item.setAttribute("role", "menuitem");
-      item.setAttribute("aria-description", command.example);
+      item.setAttribute("aria-description", command.example[lang]);
       item.append(tileGlyph(command.intent), element("span", command[lang]));
-      const preview = () => (input.placeholder = command.example);
+      const preview = () => (input.placeholder = command.example[lang]);
       item.addEventListener("pointerenter", preview);
       item.addEventListener("focus", preview);
       item.addEventListener("click", () => {
-        input.value = command.example;
+        input.value = command.example[lang];
         closeMenu();
         changed(0);
       });
@@ -433,7 +439,6 @@ setInterval(() => {
 }, 4000);
 
 $("retry").addEventListener("click", startWorker);
-showExample(lang === "vi" ? 0 : rotation().length - 1);
 setLang(lang);
 startWorker();
 if (matchMedia("(hover: hover)").matches) input.focus();
