@@ -6,12 +6,10 @@ const TEXT = {
     heading: "Gõ một câu lệnh, xem model hiểu gì",
     field: "Câu lệnh",
     hint: "Gõ một câu lệnh, model tô màu những chữ nó hiểu.",
-    film: "Luxe Nano cũng đang chạy trong new tab của Luxe.",
+    film: "Model này đang chạy thật trong new tab của Luxe.",
     store: "Cài Luxe từ Chrome Web Store",
     play: "Phát video",
     pause: "Dừng video",
-    mute: "Tắt tiếng",
-    unmute: "Bật tiếng",
     keyBefore: "Bấm",
     tabAfter: "để thử câu này,",
     keyAfter: "để xem câu mẫu.",
@@ -41,12 +39,10 @@ const TEXT = {
     heading: "Type a command and see what the model understands",
     field: "Command",
     hint: "Type a command and the model marks the words it understands.",
-    film: "Luxe Nano also runs inside the Luxe new tab.",
+    film: "The same model at work in the Luxe new tab.",
     store: "Get Luxe from the Chrome Web Store",
     play: "Play video",
     pause: "Pause video",
-    mute: "Mute",
-    unmute: "Unmute",
     keyBefore: "Press",
     tabAfter: "to try this one,",
     keyAfter: "to see examples.",
@@ -290,33 +286,18 @@ const film = $("film");
 const drawFilm = () => {
   $("play").classList.toggle("paused", film.paused);
   $("play").setAttribute("aria-label", film.paused ? t.play : t.pause);
-  $("sound").classList.toggle("muted", film.muted);
-  $("sound").setAttribute("aria-label", film.muted ? t.unmute : t.mute);
-};
-// One cut per language; a change of language starts the other one from the top.
-const loadFilm = () => {
-  film.src = `promo-${lang}.mp4`;
 };
 const startFilm = () => {
   if (film.src) return;
-  loadFilm();
+  film.src = "luxe.mp4";
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {}); // refused: the button stays
 };
 film.addEventListener("play", drawFilm);
 film.addEventListener("pause", drawFilm);
-film.addEventListener("volumechange", drawFilm);
 $("play").addEventListener("click", () => {
-  if (!film.src) loadFilm();
+  if (!film.src) film.src = "luxe.mp4";
   if (film.paused) film.play();
   else film.pause();
-});
-// Browsers only autoplay without sound, so the visitor turns it on; the film then starts over with its music.
-$("sound").addEventListener("click", () => {
-  if (!film.src) loadFilm();
-  film.muted = !film.muted;
-  if (film.muted) return;
-  film.currentTime = 0;
-  film.play().catch(() => {});
 });
 
 const setLang = (next) => {
@@ -335,12 +316,6 @@ const setLang = (next) => {
   drawMarks();
   drawResult();
   drawStatus();
-  film.poster = `promo-${lang}.jpg`;
-  if (film.src && !film.src.endsWith(`promo-${lang}.mp4`)) {
-    const playing = !film.paused;
-    loadFilm();
-    if (playing) film.play().catch(() => {});
-  }
   drawFilm();
   showExample(example);
   if (shown && input.value !== shown.example[lang]) {
